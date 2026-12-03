@@ -74,14 +74,27 @@ class Lint(unittest.TestCase):
         from the_panel.cli import build_parser
         cmds = set(build_parser()._subparsers._group_actions[0].choices)
         for path in (ROOT / "skills").rglob("SKILL.md"):
-            for cmd in re.findall(r"the-panel ([a-z-]+)", path.read_text()):
-                if cmd in ("pitch", "rebut", "leaderboard") and ":" in path.read_text():
-                    continue
-                self.assertIn(cmd, cmds | {"pitch", "rebut", "leaderboard"}, "%s references unknown command %s" % (path, cmd))
+            text = path.read_text()
+            used = re.findall(r'scripts/the-panel"? ([a-z-]+)', text)
+            self.assertTrue(used, path)
+            for cmd in used:
+                self.assertIn(cmd, cmds, "%s references unknown command %s" % (path, cmd))
+            self.assertNotIn("bin/the-panel", text)
 
-    def test_bin_is_executable(self):
+    def test_engine_script_is_executable(self):
         import os
-        self.assertTrue(os.access(str(ROOT / "bin" / "the-panel"), os.X_OK))
+        self.assertTrue(os.access(str(ROOT / "scripts" / "the-panel"), os.X_OK))
+
+    def test_claude_ai_compatible(self):
+        # claude.ai / Cowork refuse plugins with a top-level bin/ directory, and
+        # outside Claude Code skills may only use the Agent Skills spec fields.
+        self.assertFalse((ROOT / "bin").exists(), "top-level bin/ breaks claude.ai and Cowork installs")
+        allowed = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+        for path in (ROOT / "skills").rglob("SKILL.md"):
+            fm, _ = frontmatter(path)
+            self.assertLessEqual(set(fm), allowed, "%s uses non-spec frontmatter %s" % (path, set(fm) - allowed))
+        for junk in (".DS_Store", "Thumbs.db", "desktop.ini"):
+            self.assertFalse(list(ROOT.rglob(junk)), junk)
 
 
 if __name__ == "__main__":

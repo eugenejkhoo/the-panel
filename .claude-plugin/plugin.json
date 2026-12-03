@@ -1,7 +1,7 @@
 {
   "name": "the-panel",
   "displayName": "The Panel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pitch ideas and prototypes to a panel of seven AI investor personas who grill them, vote IN or OUT, bid from a USD 1M budget each, and produce a deterministic Panel Score with a real-world validation roadmap.",
   "author": { "name": "eugenejkhoo", "url": "https://github.com/eugenejkhoo" },
   "homepage": "https://github.com/eugenejkhoo/the-panel",

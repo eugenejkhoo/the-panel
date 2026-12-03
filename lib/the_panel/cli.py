@@ -32,7 +32,9 @@ def _load_json(path, tolerant=False):
     except OSError:
         raise CliError("missing file: %s" % path)
     try:
-        return extract_json(text) if tolerant else json.loads(text)
+        if tolerant:
+            return extract_json(text, want=tolerant if isinstance(tolerant, str) else None)
+        return json.loads(text)
     except ValueError as e:
         raise CliError("%s is not valid JSON: %s" % (path, e))
 
@@ -80,7 +82,7 @@ def _validate_round(d, meta, cfg, idx, round_name, r1=None):
             out[seat] = (None, None, "MISSING")
             continue
         try:
-            raw = extract_json(f.read_text())
+            raw = extract_json(f.read_text(), want="seat")
         except ValueError as e:
             out[seat] = (None, None, "NOT JSON (%s)" % e)
             continue
@@ -187,7 +189,7 @@ def _render_inputs(d, cfg):
         ", ".join("grade %d x%d" % (g, n) for g, n in sorted(grades.items())) or "none",
         ("; fixed: " + "; ".join(res.warnings)) if res.warnings else ""))
     if (d / "brief.json").exists():
-        brief, bres = validate_brief(_load_json(d / "brief.json", tolerant=True), cfg)
+        brief, bres = validate_brief(_load_json(d / "brief.json", tolerant="facts"), cfg)
         if bres.errors:
             raise CliError("brief.json is invalid:\n  " + "\n  ".join(bres.errors))
         (d / "brief.json").write_text(json.dumps(brief, indent=2) + "\n")

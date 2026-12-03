@@ -42,22 +42,54 @@ class Result:
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.S)
 
 
-def extract_json(text):
-    """Pull the first JSON object out of agent output (tolerates fences/prose)."""
-    text = text.strip().lstrip("﻿")
-    try:
-        obj = json.loads(text)
-        if isinstance(obj, dict):
-            return obj
-    except ValueError:
-        pass
-    for block in _FENCE.findall(text):
-        try:
-            obj = json.loads(block.strip())
-            if isinstance(obj, dict):
+def _close_unbalanced(text):
+    """Append the closers a truncated JSON object is missing (string-aware)."""
+    stack, in_str, esc = [], False, False
+    for ch in text:
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]" and stack:
+            stack.pop()
+    if in_str or not stack:
+        return None
+    return text + "".join(reversed(stack))
+
+
+def extract_json(text, want=None):
+    """Pull the pitch object out of agent output.
+
+    Tolerates code fences, prose around the JSON, and a missing closing brace
+    or bracket at the end. When `want` names a key, only objects containing it
+    count, so a nested fragment is never mistaken for the whole verdict.
+    """
+    text = text.strip().lstrip("\ufeff")
+
+    def ok(obj):
+        return isinstance(obj, dict) and (want is None or want in obj)
+
+    candidates = [text] + [b.strip() for b in _FENCE.findall(text)]
+    start = text.find("{")
+    if start > 0:
+        candidates.append(text[start:])
+    for cand in candidates:
+        for attempt in (cand, _close_unbalanced(cand)):
+            if not attempt:
+                continue
+            try:
+                obj = json.loads(attempt)
+            except ValueError:
+                continue
+            if ok(obj):
                 return obj
-        except ValueError:
-            continue
     decoder = json.JSONDecoder()
     for i, ch in enumerate(text):
         if ch != "{":
@@ -66,9 +98,9 @@ def extract_json(text):
             obj, _ = decoder.raw_decode(text[i:])
         except ValueError:
             continue
-        if isinstance(obj, dict):
+        if ok(obj):
             return obj
-    raise ValueError("no JSON object found in the text")
+    raise ValueError("no JSON object%s found in the text" % (" with %r" % want if want else ""))
 
 
 # --------------------------------------------------------------------------- #
@@ -237,8 +269,43 @@ def evidence_index(dossier, brief):
     return idx
 
 
+_VERDICT_DEFAULTS = {"terms": [], "deal_breakers": [], "key_question": ""}
+_FLOOR_DEFAULTS = {"terms": [], "syndicate_with": [], "target_seat": "none", "reason": ""}
+
+
+def _fill_defaults(raw, defaults, res):
+    if not isinstance(raw, dict):
+        return raw
+    raw = dict(raw)
+    for k, v in defaults.items():
+        if k not in raw:
+            res.warn(k, "missing; defaulted to %r" % (v,))
+            raw[k] = list(v) if isinstance(v, list) else v
+    if "instrument" not in raw and raw.get("vote") in ("IN", "OUT", "in", "out"):
+        raw["instrument"] = "none" if str(raw["vote"]).upper() == "OUT" else "equity"
+        res.warn("instrument", "missing; defaulted to %r" % raw["instrument"])
+    return raw
+
+
+def _hoist_from_rubric(raw, res):
+    """A brace dropped after the rubric nests the rest of the verdict inside it."""
+    rub = raw.get("rubric") if isinstance(raw, dict) else None
+    if not isinstance(rub, dict):
+        return raw
+    top = set(load_schema("verdict")["properties"]) - {"rubric"}
+    moved = [k for k in list(rub) if k in top and k not in raw]
+    if moved:
+        raw = dict(raw, rubric=dict(rub))
+        for k in moved:
+            raw[k] = raw["rubric"].pop(k)
+        res.warn("rubric", "moved misplaced fields back to the top level: %s" % ", ".join(moved))
+    return raw
+
+
 def validate_verdict(raw, expected_seat, cfg, known_ids):
     res = Result()
+    raw = _hoist_from_rubric(raw, res)
+    raw = _fill_defaults(raw, _VERDICT_DEFAULTS, res)
     v = check(load_schema("verdict"), raw, "", res, cfg)
     if not isinstance(v, dict):
         return v, res
@@ -290,6 +357,7 @@ def classify_change(prev, new):
 
 def validate_floor(raw, expected_seat, prev, cfg):
     res = Result()
+    raw = _fill_defaults(raw, _FLOOR_DEFAULTS, res)
     v = check(load_schema("floor"), raw, "", res, cfg)
     if not isinstance(v, dict):
         return v, res

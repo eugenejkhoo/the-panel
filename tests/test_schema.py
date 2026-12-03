@@ -23,6 +23,16 @@ class Extract(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract_json("no json here")
 
+    def test_repairs_missing_closing_brace(self):
+        text = json.dumps(verdict("hawk"))[:-1] + "\n"
+        obj = extract_json(text, want="seat")
+        self.assertEqual(obj["seat"], "hawk")
+
+    def test_never_returns_a_nested_fragment(self):
+        broken = '{"seat": "hawk", "rubric": {"problem": {"score": 6}}, "oops" "x"}'
+        with self.assertRaises(ValueError):
+            extract_json(broken, want="seat")
+
 
 class Verdicts(unittest.TestCase):
     def setUp(self):
@@ -95,6 +105,25 @@ class Verdicts(unittest.TestCase):
         v = verdict("The Hawk")
         out, res = self.ok(v, seat="hawk")
         self.assertEqual(out["seat"], "hawk")
+
+    def test_hoists_fields_nested_by_a_dropped_brace(self):
+        v = verdict("hawk")
+        head = {k: v[k] for k in ("seat", "vote", "amount_usd", "post_money_usd", "instrument", "terms", "rubric")}
+        tail = {k: v[k] for k in v if k not in head}
+        # drop the brace that closes "rubric", as an agent once did
+        broken = json.dumps(head)[:-2] + ", " + json.dumps(tail)[1:]
+        with self.assertRaises(ValueError):
+            json.loads(broken)
+        out, res = self.ok(extract_json(broken, want="seat"))
+        self.assertEqual(out["headline"], "h")
+        self.assertEqual(sorted(out["rubric"]), sorted(v["rubric"]))
+
+    def test_missing_optional_lists_default(self):
+        v = verdict("hawk")
+        for k in ("terms", "deal_breakers", "key_question", "instrument"):
+            del v[k]
+        out, res = self.ok(v)
+        self.assertEqual((out["terms"], out["deal_breakers"], out["instrument"]), ([], [], "none"))
 
     def test_prove_it_amount_snapped(self):
         out, _ = self.ok(verdict(then=260000))

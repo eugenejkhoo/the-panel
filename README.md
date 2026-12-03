@@ -8,7 +8,9 @@ It's an experiment and a learning tool, not financial advice. It is built to be 
 
 ## Install
 
-In Claude Code (terminal, desktop app or claude.ai/code):
+**Claude desktop app or claude.ai:** open plugin settings, choose **Add marketplace**, enter `eugenejkhoo/the-panel`, then install **the-panel**.
+
+**Claude Code CLI:**
 
 ```
 /plugin marketplace add eugenejkhoo/the-panel
@@ -65,7 +67,7 @@ Behind them, an **analyst** researches the market on the web: competitors, marke
 2. **Research.** The analyst writes the market brief and casts the guest insider.
 3. **Round 1, sealed bids.** All seven panelists decide in parallel and independently, so nobody anchors on anyone else. Each one scores eight dimensions, votes, and names a bid and a valuation.
 4. **Round 2, The Floor.** Everyone sees the sealed bids and makes one move: hold, raise, lower, match, team up, back out, come in, or call someone out. If a panelist changes their vote, they have to say who changed their mind.
-5. **Scoring.** The `the-panel` engine validates everything, applies the evidence rules, scores the pitch, writes the report and updates the leaderboard.
+5. **Scoring.** The scoring engine (`scripts/the-panel`) validates everything, applies the evidence rules, scores the pitch, writes the report and updates the leaderboard.
 
 A full pitch is about 15 subagent runs. `--sealed`, `--no-research` and `--seats` make it cheaper.
 
@@ -122,8 +124,8 @@ Set `THE_PANEL_HOME` to move the global folder.
 
 ## Tips
 
-- **Fewer permission prompts:** the analyst uses web search. To stop being asked each time, allow `WebSearch` and `WebFetch` in `/permissions` or your settings. You can also allow `Bash(the-panel *)`.
-- **Tune the scoring:** ask Claude to run `the-panel config --init`, which creates `~/.claude/the-panel/scoring.json`. (`the-panel` is on PATH inside Claude Code while the plugin is enabled.) Any key you set there overrides the defaults, for example `weights`, `tiers` or the seats' rubric weights. Then run `/the-panel:leaderboard --rescore` to see your old pitches under the new rules.
+- **Fewer permission prompts:** the analyst uses web search. To stop being asked each time, allow `WebSearch` and `WebFetch` in your settings. The skills already pre-approve their own scoring-engine commands.
+- **Tune the scoring:** ask Claude to run the plugin's `scripts/the-panel config --init`, which creates `~/.claude/the-panel/scoring.json`. Any key you set there overrides the defaults, for example `weights`, `tiers` or the seats' rubric weights. Then run `/the-panel:leaderboard --rescore` to see your old pitches under the new rules.
 - **Add a panelist:**
   1. Write `agents/<id>.md`, using an existing persona as the template, and run `python3 tools/sync.py` to copy in the house rules.
   2. Add the seat (name, title, rubric weights, target IN rate) to `config/scoring.json` and to `default_seats`.
@@ -132,10 +134,13 @@ Set `THE_PANEL_HOME` to move the global folder.
 
 ```
 python3 -m unittest discover -s tests -v     # engine, validation, ledger and repo lint tests
+python3 scripts/the-panel --help             # the scoring engine CLI
 python3 tools/sync.py --check                # personas carry the current house rules
 claude plugin validate . --strict            # manifest and component checks
 claude --plugin-dir .                        # try it locally
 ```
+
+Don't add a top-level `bin/` directory: claude.ai and Cowork refuse plugins that have one. Skills also stick to the Agent Skills frontmatter fields (`name`, `description`, `allowed-tools`) so the plugin installs everywhere. The lint tests check both.
 
 The house rules all panelists share live in `shared/panel-contract.md` and are copied into each `agents/*.md` by `tools/sync.py`. Edit the contract, never the generated block in the agent files.
 
