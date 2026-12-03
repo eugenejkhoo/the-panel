@@ -7,7 +7,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import ledger, report
+from . import dashboard, ledger, report
 from .config import config_hash, load_config, seat_ids, seat_label
 from .paths import (find_pitch, global_ledger, panel_home, pitches_root, plugin_version, project_ledger,
                     resolve_project, slugify)
@@ -390,6 +390,73 @@ def cmd_config(a):
                       "seats": seat_ids(cfg), "weights": cfg["weights"]}, indent=2))
 
 
+def _write_doc(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def _dashboard_line():
+    url = dashboard.get_url()
+    return "DASHBOARD: %s" % (url or "not saved (find the artifact titled '%s')" % dashboard.TITLE)
+
+
+def cmd_dashboard(a):
+    cfg = load_config()
+    if a.action == "url":
+        if a.set and a.clear:
+            raise CliError("use --set or --clear, not both", 2)
+        if a.set:
+            if not dashboard.valid_url(a.set):
+                raise CliError("not a claude.ai artifact link: %s" % a.set, 2)
+            print("saved to %s" % dashboard.set_url(a.set))
+        elif a.clear:
+            print("cleared %s" % dashboard.set_url(None))
+        print(_dashboard_line())
+        return 0
+    if a.action == "doc":
+        d = _pitch_dir(a.pitch or "latest", a.project)
+        if not (d / "session.json").exists():
+            raise CliError("pitch %s has not been finalized" % d.name)
+        doc = dashboard.pitch_doc(d, cfg)
+        out = d / "dashboard-doc.json"
+        _write_doc(out, doc)
+        print("COLLECTION: %s" % dashboard.COLLECTION)
+        print("DOC_ID: %s" % doc["pitch_id"])
+        print("FILE: %s" % out)
+        print(_dashboard_line())
+        return 0
+    out_dir = Path(a.out).expanduser() if a.out else panel_home() / "dashboard-out"
+    if a.action == "setup":
+        files = []
+        for coll, doc_id, data in dashboard.setup_docs():
+            f = out_dir / "setup" / ("%s--%s.json" % (coll.replace("/", "-"), doc_id))
+            _write_doc(f, data)
+            files.append({"collection": coll, "doc_id": doc_id, "file": str(f)})
+        print(json.dumps({"title": dashboard.TITLE, "docs": files}, indent=2))
+        return 0
+    # sync: one document per pitch in the ledgers
+    project = resolve_project(a.project)
+    paths = []
+    if a.scope in ("all", "project") and project_ledger(project):
+        paths.append(project_ledger(project))
+    if a.scope in ("all", "global"):
+        paths.append(global_ledger())
+    rows = sorted(ledger.merged(paths), key=lambda r: r.get("finalized_at", ""))
+    docs = []
+    for row in rows:
+        pid = row["pitch_id"]
+        roots = [Path(row["project"]) / ".panel" / "pitches"] if row.get("project") else []
+        roots.append(panel_home() / "pitches")
+        folder = next((r / pid for r in roots if (r / pid / "session.json").exists()), None)
+        doc = dashboard.pitch_doc(folder, cfg) if folder else dashboard.ledger_doc(row, cfg)
+        f = out_dir / "pitches" / ("%s.json" % pid)
+        _write_doc(f, doc)
+        docs.append({"doc_id": pid, "file": str(f), "details": doc["details"], "title": doc["title"], "score": doc["score"]})
+    print(json.dumps({"collection": dashboard.COLLECTION, "count": len(docs), "docs": docs}, indent=2))
+    print(_dashboard_line())
+    return 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="the-panel", description="Scoring engine for The Panel plugin.")
     sub = p.add_subparsers(dest="cmd")
@@ -439,6 +506,17 @@ def build_parser():
     c = sub.add_parser("config", help="show scoring config; --init writes a user override")
     c.add_argument("--init", action="store_true")
     c.set_defaults(fn=cmd_config)
+
+    db = sub.add_parser("dashboard", help="documents for the shared leaderboard dashboard on claude.ai")
+    db.add_argument("action", choices=["doc", "sync", "setup", "url"],
+                    help="doc: one pitch; sync: every ledgered pitch; setup: the page and its data source; url: show or save the link")
+    db.add_argument("pitch", nargs="?", help="pitch for 'doc' (default: latest)")
+    db.add_argument("--project")
+    db.add_argument("--scope", choices=["all", "project", "global"], default="all", help="ledgers to read for 'sync'")
+    db.add_argument("--out", help="folder for 'sync' and 'setup' files (default: the panel home)")
+    db.add_argument("--set", metavar="URL", help="save the dashboard link (for 'url')")
+    db.add_argument("--clear", action="store_true", help="forget the saved link (for 'url')")
+    db.set_defaults(fn=cmd_dashboard)
     return p
 
 

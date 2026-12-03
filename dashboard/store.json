@@ -1,0 +1,11 @@
+{
+  "comment": "Store documents that turn an empty claude.ai Data artifact into The Panel's leaderboard. files/index.html is added from index.html by `the-panel dashboard setup`.",
+  "docs": [
+    {"collection": "dash", "doc_id": "meta", "data": {"title": "The Panel Leaderboard"}},
+    {"collection": "datasets", "doc_id": "pitches", "data": {
+      "title": "Pitches to The Panel",
+      "description": "One row per finished pitch or rebuttal, posted by the-panel plugin from any project.",
+      "source": {"kind": "store", "path": "data/panel/pitches"}
+    }}
+  ]
+}

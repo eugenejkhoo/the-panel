@@ -23,3 +23,5 @@ How the leaderboard works:
 - `--rescore` recomputes every score with the current scoring config, which is useful after editing `~/.claude/the-panel/scoring.json`.
 
 If there are no pitches yet, suggest `/the-panel:pitch`. To reprint one pitch's scoreboard, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/the-panel" show <pitch id> --project "${CLAUDE_PROJECT_DIR}"`.
+
+For a page with every pitch ranked, scores over time and each pitch's full panel, suggest `/the-panel:dashboard`.

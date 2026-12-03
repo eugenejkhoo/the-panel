@@ -157,6 +157,57 @@ class EndToEnd(unittest.TestCase):
         code, out, _ = run("leaderboard", "--project", self.project)
         self.assertIn("2     ", out)  # two tries for the same idea
 
+    def test_dashboard_documents(self):
+        from the_panel import dashboard
+        d = Path(self.new("--id", "dash1")["dir"])
+        self.stage(d)
+        run("finalize", str(d))
+        code, out, err = run("dashboard", "doc", "dash1", "--project", self.project)
+        self.assertEqual(code, 0, err)
+        self.assertIn("COLLECTION: %s" % dashboard.COLLECTION, out)
+        self.assertIn("DOC_ID: dash1", out)
+        self.assertIn("DASHBOARD: not saved", out)
+        doc = json.loads((d / "dashboard-doc.json").read_text())
+        score = json.loads((d / "score.json").read_text())
+        self.assertEqual(doc["score"], score["score"])
+        self.assertEqual(doc["details"], "full")
+        self.assertEqual(doc["project"], Path(self.project).name)  # folder name only, never the path
+        self.assertNotIn(self.project, json.dumps(doc))
+        self.assertEqual([s["seat"] for s in doc["seats"]], SEATS)
+        self.assertTrue(doc["prove_its"] and doc["objections"])
+        self.assertTrue(all(s["line"] for s in doc["seats"]))
+        # sync: the folder is found, so the document is full; a ledger-only row is a summary
+        code, out, err = run("dashboard", "sync", "--project", self.project, "--out", self.home + "/out")
+        self.assertEqual(code, 0, err)
+        synced = json.loads(out[: out.rindex("}") + 1])
+        self.assertEqual(synced["count"], 1)
+        self.assertEqual(synced["docs"][0]["details"], "full")
+        row = ledger.read(Path(self.home) / "ledger.jsonl")[0]
+        summary = dashboard.ledger_doc(row, cfg())
+        self.assertEqual(summary["details"], "summary")
+        self.assertEqual(summary["score"], doc["score"])
+        self.assertEqual(summary["in_count"], doc["in_count"])
+        # setup: page, data source and title
+        code, out, err = run("dashboard", "setup", "--out", self.home + "/out")
+        self.assertEqual(code, 0, err)
+        docs = {(x["collection"], x["doc_id"]): json.loads(Path(x["file"]).read_text()) for x in json.loads(out)["docs"]}
+        self.assertEqual(docs[("datasets", "pitches")]["source"], {"kind": "store", "path": dashboard.COLLECTION})
+        self.assertTrue(docs[("files", "index.html")]["text"].startswith("<meta name=\"dash-one-writer\">"))
+        self.assertEqual(docs[("dash", "meta")]["title"], dashboard.TITLE)
+        # url: validated, saved, and overridden by the environment
+        code, _, err = run("dashboard", "url", "--set", "https://example.com/x")
+        self.assertEqual(code, 2)
+        code, out, _ = run("dashboard", "url", "--set", "https://claude.ai/artifact/abc123")
+        self.assertIn("DASHBOARD: https://claude.ai/artifact/abc123", out)
+        os.environ["THE_PANEL_DASHBOARD"] = "https://claude.ai/artifact/fromenv"
+        try:
+            _, out, _ = run("dashboard", "url")
+            self.assertIn("fromenv", out)
+        finally:
+            os.environ.pop("THE_PANEL_DASHBOARD")
+        _, out, _ = run("dashboard", "url", "--clear")
+        self.assertIn("not saved", out)
+
     def test_usage_errors(self):
         code, _, err = run("new", "--project", self.project, "--seats", "visionary,ghost")
         self.assertEqual(code, 2)

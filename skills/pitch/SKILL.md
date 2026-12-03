@@ -116,6 +116,15 @@ Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/the-panel" finalize DIR` (add `--all
 3. Point to the full report (`DIR/report.md`) and the next moves:
    - `/the-panel:rebut` to answer the panel's objections and have them re-vote.
    - `/the-panel:leaderboard` to compare this idea with others.
+   - `/the-panel:dashboard` to see every pitch ranked on a page.
+
+## 8. Post it to the leaderboard dashboard
+This needs Claude's artifact tools, which claude.ai and the Claude apps have. If no `ArtifactData` tool is among your tools or deferred tools, skip this step without comment.
+1. Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/the-panel" dashboard doc DIR`. It writes the pitch's dashboard document and prints `COLLECTION:`, `DOC_ID:`, `FILE:` and `DASHBOARD:`.
+2. Find the dashboard: use the link on the `DASHBOARD:` line if one is saved. Otherwise call the Artifact tool with `action: "list"` and take the artifact titled exactly `The Panel Leaderboard`. If there is none, say in one line that `/the-panel:dashboard` creates one, and stop here.
+3. Call `ArtifactData` `get` on that collection and doc id. Then `set` the document with `file_path` FILE, passing the version you saw as `if_version` when it already existed.
+4. If the dashboard link wasn't saved, save it: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/the-panel" dashboard url --set <link>`.
+5. Add one line to your answer saying the pitch is on the leaderboard, with the link. If a write is refused, say so in one line and carry on; the pitch is still saved locally.
 
 ## House rules for the host
 - Never edit or paraphrase a panelist's verdict, and never "fix" one. Only the scoring engine normalises verdicts.

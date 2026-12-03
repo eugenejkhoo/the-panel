@@ -97,5 +97,18 @@ class Lint(unittest.TestCase):
             self.assertFalse(list(ROOT.rglob(junk)), junk)
 
 
+    def test_dashboard_page_is_safe(self):
+        page = (ROOT / "dashboard" / "index.html").read_text()
+        self.assertTrue(page.startswith('<meta name="dash-one-writer">'))
+        # Values from the store are shown with textContent only.
+        for bad in ("innerHTML", ".html(", "insertAdjacentHTML", "outerHTML", "eval(", "new Function"):
+            self.assertNotIn(bad, page)
+        self.assertNotRegex(page, r"<script[^>]+src=")
+        store = json.loads((ROOT / "dashboard" / "store.json").read_text())
+        from the_panel import dashboard
+        paths = [d["data"]["source"]["path"] for d in store["docs"] if d["collection"] == "datasets"]
+        self.assertEqual(paths, [dashboard.COLLECTION])
+        self.assertEqual(len(dashboard.COLLECTION.split("/")) % 2, 1, "a store source must name a collection")
+
 if __name__ == "__main__":
     unittest.main()

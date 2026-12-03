@@ -1,0 +1,616 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.tp{display:grid;gap:var(--cds-gap-lg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.tp *{box-sizing:border-box;min-width:0}
+.tp h1,.tp h2,.tp h3,.tp h4,.tp p,.tp ol,.tp ul{margin:0}
+.tp [hidden]{display:none!important}
+.tp-head{display:grid;gap:var(--cds-gap-sm)}
+.tp-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spacing:-.01em}
+.tp-lede{font-size:var(--cds-font-size-heading);line-height:1.45;color:var(--color-fg-muted);max-width:64ch}
+.tp-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tp-card>h2,.tp-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.tp .tp-sub{margin-top:4px;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);max-width:72ch}
+.tp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:var(--cds-gap-md)}
+.tp-kpi{display:grid;gap:2px;align-content:start}
+.tp-k,.tp-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tp-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tp-rank{display:grid;gap:2px;margin-top:var(--cds-gap-md);min-height:96px;position:relative}
+.tp-row{display:grid;grid-template-columns:1.8em minmax(7em,15em) minmax(0,1fr) 4.4em;align-items:center;gap:var(--cds-gap-sm);width:100%;padding:6px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tp-row:hover,.tp-row:focus-visible{background:color-mix(in srgb,var(--color-fg) 6%,transparent);outline:none}
+.tp-row[aria-pressed=true]{background:color-mix(in srgb,var(--color-fg) 10%,transparent)}
+.tp-axisrow{cursor:default;padding-block:0}
+.tp-axisrow:hover{background:none}
+.tp-rk{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.tp-name{display:grid}
+.tp-name b{font-weight:var(--cds-font-weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-name small{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tp-track{position:relative;height:22px}
+.tp-ticks{height:16px}
+.tp-ticks span{position:absolute;top:0;transform:translateX(-50%);font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
+.tp-ticks span:first-child{transform:none}
+.tp-ticks span:last-child{transform:translateX(-100%)}
+.tp-grid{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--cds-chart-grid)}
+.tp-bar{position:absolute;left:0;top:5px;bottom:5px;border-radius:2px}
+.tp-whisk{position:absolute;top:50%;height:0;border-top:1.5px solid var(--color-fg)}
+.tp-whisk::before,.tp-whisk::after{content:"";position:absolute;top:-6px;height:10px;border-left:1.5px solid var(--color-fg)}
+.tp-whisk::before{left:0}
+.tp-whisk::after{right:0}
+.tp-sc{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:var(--cds-font-weight-medium)}
+.tp-legend{margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tp-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:var(--cds-gap-lg)}
+.tp-fig{position:relative;height:320px;margin-top:var(--cds-gap-md)}
+.tp-fig svg{display:block}
+.tp svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.tp svg .domain{stroke:var(--cds-chart-axis)}
+.tp svg .tick line{stroke:var(--cds-chart-axis)}
+.tp-tip{position:absolute;z-index:3;pointer-events:none;max-width:240px;padding:6px 8px;border:1px solid var(--cds-border);border-radius:6px;background:var(--cds-surface-popover);box-shadow:var(--cds-shadow-popover);font-size:var(--cds-font-size-caption);line-height:1.4;white-space:pre-line}
+.tp-cal{display:grid;gap:10px;margin-top:var(--cds-gap-md);container-type:inline-size}
+@container (max-width:460px){.tp-calrow{grid-template-columns:minmax(0,1fr) auto}.tp-calrow .tp-track{grid-column:1/3;grid-row:2}}
+.tp-calrow{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr) auto;gap:var(--cds-gap-sm);align-items:center}
+.tp-calrow .tp-track{height:14px;background:color-mix(in srgb,var(--color-fg) 6%,transparent);border-radius:2px}
+.tp-calrow .tp-bar{top:0;bottom:0}
+.tp-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--color-fg)}
+.tp-calv{text-align:right;font-variant-numeric:tabular-nums}
+.tp-calv b{white-space:nowrap}
+.tp-calv small{display:block;white-space:nowrap;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tp-roomhead{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);justify-content:space-between;align-items:center}
+.tp-roomtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--cds-gap-lg);margin-top:var(--cds-gap-md)}
+.tp-pitchtitle{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(24px,3vw,30px);line-height:1.15}
+.tp .tp-oneliner{margin-top:6px;max-width:64ch}
+.tp-facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tp-facts b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tp-scorebox{display:grid;gap:4px;justify-items:end;text-align:right}
+.tp-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.tp-tier{display:inline-flex;align-items:center;gap:6px;font-weight:var(--cds-font-weight-medium)}
+.tp-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.tp-swing{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tp-comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-lg)}
+.tp-comp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.tp-meter{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--color-fg) 8%,transparent);overflow:hidden}
+.tp-meter i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.tp-comp b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.tp .tp-h4{margin-top:var(--cds-gap-lg);margin-bottom:var(--cds-gap-sm);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.tp-scroll{overflow-x:auto}
+.tp-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tp-table th{text-align:left;font-weight:400;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.tp-table td{padding:8px 10px 8px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.tp-table .num{text-align:right;white-space:nowrap}
+.tp-table td small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tp-said{font-style:italic;min-width:16em}
+.tp-in{color:var(--color-ok);font-weight:var(--cds-font-weight-medium)}
+.tp-out{color:var(--color-fg-muted)}
+.tp-hist tbody tr{cursor:pointer}
+.tp-hist tbody tr:hover,.tp-hist tbody tr:focus-visible{background:color-mix(in srgb,var(--color-fg) 6%,transparent);outline:none}
+.tp-hist tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--color-fg) 10%,transparent)}
+.tp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:var(--cds-gap-lg)}
+.tp-list{display:grid;gap:12px;padding-left:1.2em}
+.tp-list li span{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:2px}
+.tp-list li em{font-style:normal;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tp-empty{display:grid;gap:var(--cds-gap-sm);max-width:62ch}
+.tp-empty code{font-family:ui-monospace,monospace;font-size:.95em}
+.tp-empty ol{display:grid;gap:6px;padding-left:1.2em}
+.tp-notes summary{cursor:pointer;color:var(--color-fg-muted)}
+.tp .tp-notes p{margin-top:var(--cds-gap-sm);max-width:72ch}
+@media (max-width:600px){
+.tp-row{grid-template-columns:1.6em minmax(0,1fr) 4.2em;row-gap:4px}
+.tp-row .tp-track{grid-column:2/4;grid-row:2}
+.tp-axisrow .tp-rk,.tp-axisrow .tp-name,.tp-axisrow .tp-sc{display:none}
+.tp-axisrow .tp-track{grid-row:1}
+.tp-roomtop{grid-template-columns:1fr}
+.tp-scorebox{justify-items:start;text-align:left}
+.tp-stack thead{display:none}
+.tp-stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--color-border-line)}
+.tp-stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+.tp-stack td::before{content:attr(data-l);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);text-align:left;font-style:normal}
+.tp-stack .tp-said{min-width:0;display:block;text-align:left}
+.tp-stack .tp-said::before{display:block;margin-bottom:2px}
+}
+</style>
+
+<div class="tp">
+  <header class="tp-head" id="top">
+    <h1 class="tp-title">The Panel Leaderboard</h1>
+    <p class="tp-lede" data-when="data"><b class="dash-skeleton" data-draw="lead" data-source="board" data-field="title" data-row="0">—</b> leads with a Panel Score of <b class="dash-skeleton" data-draw="lead" data-source="board" data-field="score" data-row="0">—</b>, rated <b class="dash-skeleton" data-draw="lead" data-source="board" data-field="tier" data-row="0">—</b>. Click any idea, dot or row to open its pitch room.</p>
+    <p class="tp-lede" data-when="empty" hidden>No pitches yet. Every pitch you run with The Panel, from any project, lands here.</p>
+    <p class="tp-lede" data-when="error" hidden>The pitch list didn’t load. Sources, beside the page, says why.</p>
+  </header>
+
+  <section class="tp-kpis" id="totals" data-when="data">
+    <div class="tp-card tp-kpi"><span class="tp-k">Ideas pitched</span><span class="tp-v dash-skeleton" data-draw="sum" data-source="summary" data-field="ideas" data-row="0">—</span><span class="tp-s">Counted once, however many tries</span></div>
+    <div class="tp-card tp-kpi"><span class="tp-k">Pitches run</span><span class="tp-v dash-skeleton" data-draw="sum" data-source="summary" data-field="pitches" data-row="0">—</span><span class="tp-s">First pitches and rebuttals</span></div>
+    <div class="tp-card tp-kpi"><span class="tp-k">Panel votes IN</span><span class="tp-v dash-skeleton" data-draw="sum" data-fmt="pct" data-source="summary" data-field="in_pct" data-row="0">—</span><span class="tp-s"><span data-draw="sum" data-source="summary" data-field="votes_in" data-row="0">—</span> of <span data-draw="sum" data-source="summary" data-field="votes" data-row="0">—</span> votes, all pitches</span></div>
+    <div class="tp-card tp-kpi"><span class="tp-k">Capital on the table</span><span class="tp-v dash-skeleton" data-draw="sum" data-fmt="usd" data-source="summary" data-field="offered_usd" data-row="0">—</span><span class="tp-s">Bids on each idea’s latest pitch</span></div>
+  </section>
+
+  <section class="tp-card" id="ranking" data-when="data">
+    <h2>Ideas ranked by latest Panel Score</h2>
+    <p class="tp-sub">Each bar is the idea’s most recent pitch. The whisker is its swing band: the score if any one panelist had voted the other way, so gaps smaller than that are noise.</p>
+    <div class="tp-rank dash-skeleton" data-draw="ranking" data-source="board"></div>
+    <p class="tp-legend">Gridlines mark the tiers: 35 Come Back with Proof, 50 Fundable with Conditions, 65 Term Sheet, 80 Bidding War.</p>
+  </section>
+
+  <div class="tp-pair" data-when="data">
+    <section class="tp-card" id="trend">
+      <h2>Scores over time</h2>
+      <p class="tp-sub">Every pitch, by the day it finished. Lines join tries of the same idea, so a rebuttal that worked climbs.</p>
+      <div class="tp-fig dash-skeleton" data-draw="trend" data-source="pitches"></div>
+    </section>
+    <section class="tp-card" id="calibration">
+      <h2>How often each panelist says IN</h2>
+      <p class="tp-sub">Bars are actual IN rates across every pitch. The black line is the rate each panelist is built for; far below it means the panel is running harsh.</p>
+      <div class="tp-cal dash-skeleton" data-draw="calib" data-source="calibration"></div>
+    </section>
+  </div>
+
+  <section class="tp-card" id="room" data-when="data">
+    <div class="tp-roomhead">
+      <h2>Pitch room</h2>
+      <select class="dash-select" data-draw="pick" aria-label="Choose a pitch" data-source="pitches"></select>
+    </div>
+    <div class="tp-roomtop">
+      <div>
+        <h3 class="tp-pitchtitle" data-draw="r" data-source="pitches" data-field="title">—</h3>
+        <p class="tp-oneliner" data-draw="r" data-source="pitches" data-field="one_liner">—</p>
+        <div class="tp-facts">
+          <span>Finished <b data-draw="r" data-fmt="date" data-source="pitches" data-field="finalized_at">—</b></span>
+          <span>Project <b data-draw="r" data-source="pitches" data-field="project">—</b></span>
+          <span>Round <b data-draw="r" data-fmt="mode" data-source="pitches" data-field="mode">—</b></span>
+          <span>Stage <b data-draw="r" data-source="pitches" data-field="stage">—</b></span>
+        </div>
+      </div>
+      <div class="tp-scorebox">
+        <div class="tp-big" data-draw="r" data-fmt="score" data-source="pitches" data-field="score">—</div>
+        <div class="tp-tier" data-draw="r-tier" data-source="pitches" data-field="tier">—</div>
+        <div class="tp-swing">Swing band <span data-draw="r" data-fmt="score" data-source="pitches" data-field="swing_low">—</span> to <span data-draw="r" data-fmt="score" data-source="pitches" data-field="swing_high">—</span></div>
+        <div class="tp-swing" data-room-if="delta" hidden>Since the last try <b data-draw="r" data-fmt="signed" data-source="pitches" data-field="delta_score">—</b> <span data-room-if="noise" hidden>(within noise)</span></div>
+      </div>
+    </div>
+    <div class="tp-comps">
+      <div class="tp-comp"><span>Capital</span><span class="tp-meter" data-draw="meter" data-source="pitches" data-field="capital"></span><b data-draw="r" data-fmt="2" data-source="pitches" data-field="capital">—</b></div>
+      <div class="tp-comp"><span>Votes</span><span class="tp-meter" data-draw="meter" data-source="pitches" data-field="votes"></span><b data-draw="r" data-fmt="2" data-source="pitches" data-field="votes">—</b></div>
+      <div class="tp-comp"><span>Merit</span><span class="tp-meter" data-draw="meter" data-source="pitches" data-field="merit"></span><b data-draw="r" data-fmt="2" data-source="pitches" data-field="merit">—</b></div>
+    </div>
+
+    <h4 class="tp-h4">The panel</h4>
+    <div class="tp-scroll">
+      <table class="tp-table tp-stack" data-source="seat_rows" data-row-key="pitch_id,seat">
+        <thead><tr><th data-field="name">Panelist</th><th data-field="sealed_vote">Sealed</th><th data-field="vote">Final</th><th class="num" data-field="amount_usd">Bid</th><th class="num" data-field="post_money_usd">Post-money</th><th data-field="line">What they said</th></tr></thead>
+        <tbody data-draw="r-seats"></tbody>
+      </table>
+    </div>
+
+    <div class="tp-two">
+      <div>
+        <h4 class="tp-h4">Prove it: what would change their minds</h4>
+        <ol class="tp-list" data-draw="r-proves" data-source="pitches" data-field="prove_its"></ol>
+      </div>
+      <div>
+        <h4 class="tp-h4">Biggest objections</h4>
+        <ul class="tp-list" data-draw="r-objs" data-source="pitches" data-field="objections"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-card" id="history" data-when="data">
+    <h2>Every pitch</h2>
+    <p class="tp-sub">Newest first. Select a row to open it in the pitch room.</p>
+    <div class="tp-scroll">
+      <table class="tp-table tp-hist tp-stack" data-source="pitches" data-row-key="pitch_id">
+        <thead><tr><th data-field="finalized_at">Finished</th><th data-field="title">Idea</th><th data-field="mode">Round</th><th class="num" data-field="score">Score</th><th data-field="tier">Tier</th><th class="num" data-field="in_count">IN</th><th class="num" data-field="committed_usd">Bids</th><th data-field="project">Project</th></tr></thead>
+        <tbody data-draw="history"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tp-card tp-empty" id="empty" data-when="empty" hidden>
+    <h2>Your first pitch goes here</h2>
+    <ol>
+      <li>Install the plugin from the marketplace <code>eugenejkhoo/the-panel</code>.</li>
+      <li>In any project, run <code>/the-panel:pitch</code>, or <code>/the-panel:pitch</code> followed by an idea in a sentence.</li>
+      <li>When the panel has voted, Claude posts the result here. Pitches from before this dashboard existed come over with <code>/the-panel:dashboard sync</code>.</li>
+    </ol>
+  </section>
+
+  <details class="tp-notes" data-when="data">
+    <summary>How the Panel Score works</summary>
+    <p>Panel Score = 100 × (0.40 × Capital + 0.30 × Votes + 0.30 × Merit). Capital is the money committed against half the panel’s combined USD 1M-per-seat budget, capped at 1, with bids that take more than 40% equity counted at half value. Votes is the share of panelists IN after The Floor. Merit is each panelist’s rubric score, weighted by their own lens and rescaled from 1–10 to 0–1, taken from the sealed round.</p>
+    <p>Rubric scores of 7 need cited evidence of at least an anecdote or working prototype, and 8 or more need first-party data. The panelists are fictional characters and the money is pretend. It is a learning tool, not investment advice.</p>
+  </details>
+</div>
+
+<script>
+{
+  // Fixed references from the plugin's scoring config.
+  const ORDER = ['visionary', 'operator', 'technologist', 'hawk', 'moonshot', 'dealmaker', 'insider'];
+  const TARGET = {visionary: 20, operator: 25, technologist: 20, hawk: 15, moonshot: 25, dealmaker: 30, insider: 20};
+  const TIER_LINES = [35, 50, 65, 80];
+
+  dash.calc('board', {
+    title: 'Latest score per idea',
+    description: 'Each idea’s most recent pitch, ranked by Panel Score, with its number of tries and best score.',
+    inputs: ['pitches'],
+    fn: (pitches) => {
+      const groups = {};
+      pitches.forEach((p) => { (groups[p.idea_id || p.pitch_id] = groups[p.idea_id || p.pitch_id] || []).push(p); });
+      return Object.keys(groups).map((idea_id) => {
+        const tries = groups[idea_id].slice().sort((a, b) => String(a.finalized_at).localeCompare(String(b.finalized_at)));
+        const last = tries[tries.length - 1];
+        return {
+          idea_id, title: last.title, pitch_id: last.pitch_id, score: Number(last.score), tier: last.tier,
+          swing_low: Number(last.swing_low), swing_high: Number(last.swing_high), tries: tries.length,
+          best_score: Math.max(...tries.map((t) => Number(t.score))), in_count: Number(last.in_count),
+          seated: Number(last.seated), committed_usd: Number(last.committed_usd), finalized_at: last.finalized_at,
+        };
+      }).sort((a, b) => b.score - a.score || String(a.finalized_at).localeCompare(String(b.finalized_at)));
+    },
+  });
+
+  dash.calc('summary', {
+    title: 'Totals',
+    description: 'Ideas and pitches counted, IN votes across every pitch, and bids on each idea’s latest pitch.',
+    inputs: ['pitches', 'board'],
+    fn: (pitches, board) => {
+      const votes = pitches.reduce((t, p) => t + (Number(p.seated) || 0), 0);
+      const votes_in = pitches.reduce((t, p) => t + (Number(p.in_count) || 0), 0);
+      return [{
+        ideas: board.length, pitches: pitches.length, votes, votes_in,
+        in_pct: votes ? Math.round((1000 * votes_in) / votes) / 10 : 0,
+        offered_usd: board.reduce((t, b) => t + (Number(b.committed_usd) || 0), 0),
+      }];
+    },
+  });
+
+  dash.calc('seat_rows', {
+    title: 'Panelists on each pitch',
+    description: 'Each panelist’s sealed and final vote, bid and closing line, unpacked from the pitch rows.',
+    inputs: ['pitches'],
+    fn: (pitches) => {
+      const list = (v) => { if (Array.isArray(v)) return v; try { const x = JSON.parse(v || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+      return pitches.flatMap((p) => list(p.seats).map((s) => ({
+        pitch_id: p.pitch_id, seat: s.seat, name: s.name, title: s.title, sealed_vote: s.sealed_vote || '',
+        vote: s.vote, amount_usd: Number(s.amount_usd) || 0, post_money_usd: Number(s.post_money_usd) || 0,
+        instrument: s.instrument || '', move: s.move || '', line: s.line || '',
+      })));
+    },
+  });
+
+  dash.calc('calibration', {
+    title: 'IN rate by panelist',
+    description: 'Share of all final votes that were IN, per panelist seat.',
+    inputs: ['seat_rows'],
+    fn: (seatRows) => {
+      const order = ['visionary', 'operator', 'technologist', 'hawk', 'moonshot', 'dealmaker', 'insider'];
+      const by = {};
+      seatRows.forEach((r) => {
+        const b = by[r.seat] = by[r.seat] || {seat: r.seat, name: r.seat === 'insider' ? 'Guest chair' : r.name, votes: 0, ins: 0};
+        b.votes += 1;
+        b.ins += r.vote === 'IN' ? 1 : 0;
+      });
+      return Object.values(by)
+        .map((b) => Object.assign(b, {in_pct: b.votes ? Math.round((1000 * b.ins) / b.votes) / 10 : 0}))
+        .sort((a, b) => (order.indexOf(a.seat) + 99) % 99 - (order.indexOf(b.seat) + 99) % 99);
+    },
+  });
+
+  // ---- helpers ----
+  const S = window.tpState = window.tpState || {sel: null};
+  const usd = (n) => { n = Number(n) || 0; return n ? d3.format('$.3~s')(n).replace('G', 'B') : '$0'; };
+  const two = (n) => (n === null || n === undefined || n === '' || isNaN(Number(n))) ? '—' : Number(n).toFixed(2);
+  const day = (s) => { const d = new Date(s); return isNaN(d) ? '—' : d3.utcFormat('%b %-d, %Y')(d); };
+  const enc = (s) => String(s).replace(/[%&=,]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+  const list = (v) => { if (Array.isArray(v)) return v; try { const x = JSON.parse(v || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+  const tone = (score, tier) => tier === 'Everyone’s Out' || tier === "Everyone's Out" || score < 35 ? 'var(--color-bad)' : score < 50 ? 'var(--color-warn)' : 'var(--color-ok)';
+  const fmt = (kind, v) => {
+    if (v === null || v === undefined || v === '') return '—';
+    if (kind === 'score' || kind === '2') return two(v);
+    if (kind === 'signed') return (Number(v) > 0 ? '+' : '') + two(v);
+    if (kind === 'pct') return Number(v).toFixed(1) + '%';
+    if (kind === 'usd') return usd(v);
+    if (kind === 'date') return day(v);
+    if (kind === 'mode') return v === 'rebut' ? 'Rebuttal' : 'First pitch';
+    return String(v);
+  };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const mark = (e, source, field, where) => { e.setAttribute('data-source', source); e.setAttribute('data-field', field); if (where) e.setAttribute('data-where', where); return e; };
+  const pitches = () => { const d = dash.data('pitches'); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
+  const byTime = (a, b) => String(a.finalized_at).localeCompare(String(b.finalized_at));
+  const current = () => { const r = pitches(); return r.find((p) => p.pitch_id === S.sel) || r.slice().sort(byTime).pop() || null; };
+  const ROOM = ['r', 'r-tier', 'meter', 'r-seats', 'r-proves', 'r-objs', 'pick', 'ranking', 'trend', 'history'];
+  const syncRoom = () => {
+    const p = current();
+    const hasDelta = !!p && p.delta_score !== null && p.delta_score !== undefined && p.delta_score !== '';
+    document.querySelectorAll('.tp [data-room-if="delta"]').forEach((e) => { e.hidden = !hasDelta; });
+    document.querySelectorAll('.tp [data-room-if="noise"]').forEach((e) => { e.hidden = !(hasDelta && (p.within_noise === true || p.within_noise === 'true')); });
+  };
+  const select = (pid, scroll) => {
+    S.sel = pid;
+    syncRoom();
+    ROOM.forEach((n) => dash.draw(n));
+    if (scroll) { const room = document.getElementById('room'); if (room) room.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  };
+
+  dash.onData(() => {
+    const d = dash.data('pitches');
+    const n = d.status === 'ok' && Array.isArray(d.data) ? d.data.length : 0;
+    const mode = d.status === 'loading' ? 'data' : d.status === 'ok' ? (n ? 'data' : 'empty') : 'error';
+    document.querySelectorAll('.tp [data-when]').forEach((e) => { e.hidden = e.getAttribute('data-when') !== mode; });
+    if (d.status !== 'loading') document.querySelectorAll('.tp .dash-skeleton').forEach((e) => e.classList.remove('dash-skeleton'));
+    syncRoom();
+  });
+
+  // ---- headline and totals ----
+  dash.draw('lead', (e) => {
+    const b = dash.data('board');
+    const top = b.status === 'ok' && b.data && b.data[0];
+    const f = e.getAttribute('data-field');
+    e.textContent = top ? fmt(f === 'score' ? 'score' : '', top[f]) : '—';
+  });
+
+  dash.draw('sum', (e) => {
+    const s = dash.data('summary');
+    const r = s.status === 'ok' && s.data && s.data[0];
+    e.textContent = r ? fmt(e.getAttribute('data-fmt') || '', r[e.getAttribute('data-field')]) : '—';
+  });
+
+  // ---- ranking ----
+  dash.draw('ranking', (box) => {
+    const b = dash.data('board');
+    box.replaceChildren();
+    if (b.status === 'error') { box.textContent = 'The ranking didn’t load.'; return; }
+    if (b.status !== 'ok' || !b.data || !b.data.length) { box.textContent = '—'; return; }
+    const tip = el('div', 'tp-tip'); tip.hidden = true;
+    const sel = current();
+    const axis = el('div', 'tp-row tp-axisrow');
+    axis.append(el('span', 'tp-rk'), el('span', 'tp-name'));
+    const ticks = el('div', 'tp-track tp-ticks');
+    [0].concat(TIER_LINES, [100]).forEach((t) => { const s = el('span', '', String(t)); s.style.left = t + '%'; ticks.append(s); });
+    axis.append(ticks, el('span', 'tp-sc'));
+    box.append(axis);
+    b.data.forEach((r, i) => {
+      const where = 'idea_id=' + enc(r.idea_id);
+      const row = el('button', 'tp-row');
+      row.type = 'button';
+      row.setAttribute('aria-pressed', String(!!sel && sel.idea_id === r.idea_id));
+      row.append(el('span', 'tp-rk', String(i + 1)));
+      const name = el('span', 'tp-name');
+      name.append(mark(el('b', '', r.title), 'board', 'title', where));
+      const sub = el('small');
+      sub.append(mark(el('span', '', r.tier), 'board', 'tier', where));
+      if (r.tries > 1) { sub.append(document.createTextNode(' · try ')); sub.append(mark(el('span', '', String(r.tries)), 'board', 'tries', where)); }
+      name.append(sub);
+      row.append(name);
+      const track = el('span', 'tp-track');
+      TIER_LINES.forEach((t) => { const g = el('i', 'tp-grid'); g.style.left = t + '%'; track.append(g); });
+      const bar = el('i', 'tp-bar');
+      bar.style.width = Math.max(0.5, Math.min(100, r.score)) + '%';
+      bar.style.background = tone(r.score, r.tier);
+      track.append(bar);
+      if (!isNaN(r.swing_low) && !isNaN(r.swing_high) && r.swing_high > r.swing_low) {
+        const w = el('i', 'tp-whisk');
+        w.style.left = r.swing_low + '%';
+        w.style.width = (r.swing_high - r.swing_low) + '%';
+        track.append(w);
+      }
+      row.append(track);
+      row.append(mark(el('span', 'tp-sc', two(r.score)), 'board', 'score', where));
+      row.addEventListener('click', () => select(r.pitch_id, true));
+      row.addEventListener('pointerenter', () => {
+        tip.textContent = r.title + '\nSwing band ' + two(r.swing_low) + ' to ' + two(r.swing_high) +
+          '\n' + r.in_count + ' of ' + r.seated + ' IN, ' + usd(r.committed_usd) + ' bid' +
+          (r.tries > 1 ? '\nBest ' + two(r.best_score) + ' over ' + r.tries + ' tries' : '');
+        tip.hidden = false;
+        tip.style.top = (row.offsetTop + row.offsetHeight + 2) + 'px';
+        tip.style.left = Math.min(track.offsetLeft, Math.max(0, box.clientWidth - 250)) + 'px';
+      });
+      row.addEventListener('pointerleave', () => { tip.hidden = true; });
+      box.append(row);
+    });
+    box.append(tip);
+  });
+
+  // ---- scores over time ----
+  dash.draw('trend', (box) => {
+    const d = dash.data('pitches');
+    box.replaceChildren();
+    if (d.status === 'error') { box.textContent = 'Scores didn’t load.'; return; }
+    const pts = pitches().map((p) => ({p, t: new Date(p.finalized_at || p.created_at), y: Number(p.score)}))
+      .filter((o) => !isNaN(o.t) && !isNaN(o.y)).sort((a, b) => a.t - b.t);
+    if (!pts.length) { box.textContent = '—'; return; }
+    const W = box.clientWidth || 560, H = box.clientHeight || 260;
+    const wide = W >= 440;
+    const m = {t: 10, r: wide ? 104 : 22, b: 24, l: 30};
+    const ext = d3.extent(pts, (o) => o.t);
+    const pad = Math.max((ext[1] - ext[0]) * 0.06, 12 * 36e5);
+    const x = d3.scaleUtc().domain([new Date(+ext[0] - pad), new Date(+ext[1] + pad)]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    const sel = current();
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Panel Score of every pitch over time, on a scale of 0 to 100');
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')')
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 90))).tickFormat(d3.utcFormat('%b %-d')).tickSizeOuter(0));
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues([0, 50, 100]).tickSize(3));
+    const names = {35: 'Proof', 50: 'Fundable', 65: 'Term sheet', 80: 'Bidding war'};
+    TIER_LINES.forEach((t) => {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
+      if (wide) svg.append('text').attr('x', W - m.r + 6).attr('y', y(t)).attr('dy', '0.32em').text(t + ' ' + names[t]);
+    });
+    const line = d3.line().x((o) => x(o.t)).y((o) => y(o.y));
+    d3.group(pts, (o) => o.p.idea_id).forEach((g, idea) => {
+      if (g.length < 2) return;
+      const on = !!sel && sel.idea_id === idea;
+      svg.append('path').attr('d', line(g)).attr('fill', 'none')
+        .style('stroke', on ? dash.colors[0] : 'var(--cds-chart-muted)').style('stroke-width', on ? 2.5 : 1.5);
+    });
+    const tip = el('div', 'tp-tip'); tip.hidden = true; box.append(tip);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (o) => x(o.t)).attr('cy', (o) => y(o.y))
+      .attr('r', (o) => (sel && o.p.pitch_id === sel.pitch_id ? 7 : 5))
+      .style('fill', (o) => tone(o.y, o.p.tier))
+      .style('stroke', (o) => (sel && o.p.pitch_id === sel.pitch_id ? 'var(--color-fg)' : 'var(--color-panel)'))
+      .style('stroke-width', 2).style('cursor', 'pointer')
+      .on('click', (event, o) => select(o.p.pitch_id, true))
+      .on('pointerenter', (event, o) => {
+        tip.textContent = o.p.title + '\n' + day(o.p.finalized_at) + (o.p.mode === 'rebut' ? ', rebuttal' : '') + '\n' + two(o.y) + ', ' + o.p.tier;
+        tip.hidden = false;
+        const left = x(o.t) + 12;
+        tip.style.left = (left > W - 200 ? Math.max(0, x(o.t) - 212) : left) + 'px';
+        tip.style.top = Math.max(0, y(o.y) - 20) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  // ---- calibration ----
+  dash.draw('calib', (box) => {
+    const c = dash.data('calibration');
+    box.replaceChildren();
+    if (c.status === 'error') { box.textContent = 'IN rates didn’t load.'; return; }
+    if (c.status !== 'ok' || !c.data || !c.data.length) { box.textContent = '—'; return; }
+    const top = Math.max(50, ...c.data.map((r) => r.in_pct), ...Object.values(TARGET)) * 1.1;
+    c.data.forEach((r) => {
+      const where = 'seat=' + enc(r.seat);
+      const row = el('div', 'tp-calrow');
+      row.append(mark(el('span', '', r.name), 'calibration', 'name', where));
+      const track = el('span', 'tp-track');
+      const bar = el('i', 'tp-bar');
+      bar.style.width = (100 * r.in_pct / top) + '%';
+      bar.style.background = dash.colors[0];
+      track.append(bar);
+      if (TARGET[r.seat] !== undefined) { const t = el('i', 'tp-target'); t.style.left = (100 * TARGET[r.seat] / top) + '%'; track.append(t); }
+      row.append(track);
+      const v = el('span', 'tp-calv');
+      v.append(mark(el('b', '', r.in_pct.toFixed(1) + '%'), 'calibration', 'in_pct', where));
+      const small = el('small');
+      small.append(mark(el('span', '', String(r.ins)), 'calibration', 'ins', where), document.createTextNode(' of '),
+        mark(el('span', '', String(r.votes)), 'calibration', 'votes', where),
+        document.createTextNode(TARGET[r.seat] !== undefined ? ', target ' + TARGET[r.seat] + '%' : ''));
+      v.append(small);
+      row.append(v);
+      box.append(row);
+    });
+  });
+
+  // ---- pitch room ----
+  dash.draw('pick', (s) => {
+    const rows = pitches().slice().sort(byTime).reverse();
+    const sel = current();
+    s.replaceChildren(...rows.map((p) => new Option(p.title + ' · ' + day(p.finalized_at) + ' · ' + two(p.score), p.pitch_id)));
+    if (sel) s.value = sel.pitch_id;
+    s.onchange = () => select(s.value, false);
+  });
+
+  dash.draw('r', (e) => {
+    const p = current();
+    if (!p) { e.textContent = '—'; e.removeAttribute('data-where'); return; }
+    e.setAttribute('data-where', 'pitch_id=' + enc(p.pitch_id));
+    e.textContent = fmt(e.getAttribute('data-fmt') || '', p[e.getAttribute('data-field')]);
+  });
+
+  dash.draw('r-tier', (e) => {
+    const p = current();
+    e.replaceChildren();
+    if (!p) { e.textContent = '—'; e.removeAttribute('data-where'); return; }
+    e.setAttribute('data-where', 'pitch_id=' + enc(p.pitch_id));
+    const dot = el('i', 'tp-dot');
+    dot.style.background = tone(Number(p.score), p.tier);
+    e.append(dot, document.createTextNode(p.tier || '—'));
+  });
+
+  dash.draw('meter', (e) => {
+    const p = current();
+    e.replaceChildren();
+    if (!p) { e.removeAttribute('data-where'); return; }
+    e.setAttribute('data-where', 'pitch_id=' + enc(p.pitch_id));
+    const i = el('i');
+    i.style.width = Math.max(0, Math.min(1, Number(p[e.getAttribute('data-field')]) || 0)) * 100 + '%';
+    i.style.background = dash.colors[0];
+    e.append(i);
+  });
+
+  dash.draw('r-seats', (tb) => {
+    const p = current();
+    const s = dash.data('seat_rows');
+    tb.replaceChildren();
+    if (!p || s.status !== 'ok') return;
+    const rows = (s.data || []).filter((r) => r.pitch_id === p.pitch_id)
+      .sort((a, b) => (ORDER.indexOf(a.seat) + 99) % 99 - (ORDER.indexOf(b.seat) + 99) % 99);
+    rows.forEach((r) => {
+      const tr = el('tr');
+      tr.setAttribute('data-key', enc(r.pitch_id) + ',' + enc(r.seat));
+      const who = el('td');
+      who.setAttribute('data-l', 'Panelist');
+      who.append(el('span', '', r.name), el('small', '', r.title || ''));
+      const sealed = el('td', r.sealed_vote === 'IN' ? 'tp-in' : 'tp-out', r.sealed_vote || '—');
+      sealed.setAttribute('data-l', 'Sealed');
+      const fin = el('td', r.vote === 'IN' ? 'tp-in' : 'tp-out', r.vote);
+      fin.setAttribute('data-l', 'Final');
+      const bid = el('td', 'num', r.vote === 'IN' ? usd(r.amount_usd) : '—');
+      bid.setAttribute('data-l', 'Bid');
+      const post = el('td', 'num', r.vote === 'IN' && r.post_money_usd ? usd(r.post_money_usd) : '—');
+      post.setAttribute('data-l', 'Post-money');
+      const said = el('td', 'tp-said', r.line ? '“' + r.line + '”' : '—');
+      said.setAttribute('data-l', 'Said');
+      tr.append(who, sealed, fin, bid, post, said);
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('r-proves', (ol) => {
+    const p = current();
+    ol.replaceChildren();
+    if (!p) return;
+    ol.setAttribute('data-where', 'pitch_id=' + enc(p.pitch_id));
+    const items = list(p.prove_its);
+    if (!items.length) { ol.append(el('li', '', p.details === 'summary' ? 'Only this pitch’s scores reached the dashboard, so its milestones aren’t here. Its report.md has them.' : 'No milestones recorded.')); return; }
+    items.forEach((m) => {
+      const li = el('li');
+      li.append(el('em', '', (m.category ? m.category + ' · ' : '') + 'within ' + m.within_days + ' days'), document.createElement('br'),
+        document.createTextNode(m.experiment || ''),
+        el('span', '', 'Measure: ' + (m.metric || '—') + '. Pass: ' + (m.pass_threshold || '—') + '.'),
+        el('span', '', m.then_amount_usd ? 'Unlocks ' + usd(m.then_amount_usd) + ' from ' + m.names : 'From ' + m.names));
+      ol.append(li);
+    });
+  });
+
+  dash.draw('r-objs', (ul) => {
+    const p = current();
+    ul.replaceChildren();
+    if (!p) return;
+    ul.setAttribute('data-where', 'pitch_id=' + enc(p.pitch_id));
+    const items = list(p.objections);
+    if (!items.length) { ul.append(el('li', '', p.details === 'summary' ? 'Only this pitch’s scores reached the dashboard. Its report.md has the objections.' : 'No objections recorded.')); return; }
+    const kinds = {'deal-breaker': 'Deal-breaker', concern: 'Concern', question: 'Question'};
+    items.forEach((o) => {
+      const li = el('li');
+      li.append(el('em', '', (kinds[o.kind] || o.kind) + ' · ' + o.name), document.createElement('br'), document.createTextNode(o.text || ''));
+      ul.append(li);
+    });
+  });
+
+  // ---- history ----
+  dash.draw('history', (tb) => {
+    tb.replaceChildren();
+    const sel = current();
+    pitches().slice().sort(byTime).reverse().forEach((p) => {
+      const tr = el('tr');
+      tr.setAttribute('data-key', enc(p.pitch_id));
+      tr.tabIndex = 0;
+      tr.setAttribute('aria-selected', String(!!sel && sel.pitch_id === p.pitch_id));
+      const cell = (label, text, cls) => { const td = el('td', cls || '', text); td.setAttribute('data-l', label); return td; };
+      const tier = cell('Tier', '');
+      const dot = el('i', 'tp-dot');
+      dot.style.background = tone(Number(p.score), p.tier);
+      dot.style.display = 'inline-block';
+      dot.style.marginRight = '6px';
+      tier.append(dot, document.createTextNode(p.tier || '—'));
+      tr.append(cell('Finished', day(p.finalized_at)), cell('Idea', p.title), cell('Round', fmt('mode', p.mode)),
+        cell('Score', two(p.score), 'num'), tier, cell('IN', String(p.in_count), 'num'),
+        cell('Bids', usd(p.committed_usd), 'num'), cell('Project', p.project || '—'));
+      tr.addEventListener('click', () => select(p.pitch_id, true));
+      tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(p.pitch_id, true); } });
+      tb.append(tr);
+    });
+  });
+}
+</script>

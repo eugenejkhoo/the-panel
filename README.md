@@ -29,6 +29,7 @@ From any project:
 | `/the-panel:pitch A subscription box for houseplants` | Pitch an idea from text. |
 | `/the-panel:rebut` | Answer the panel's objections to your last pitch. The panel re-votes. |
 | `/the-panel:leaderboard` | Rank every idea you've pitched. |
+| `/the-panel:dashboard` | Open your leaderboard dashboard on claude.ai, creating it the first time. |
 
 Flags for `/the-panel:pitch`:
 
@@ -56,6 +57,27 @@ The panelists are original characters. Each one draws on the public philosophy o
 | **The Guest Chair** | The Industry Insider | A veteran of *your* industry, written fresh for every pitch | "Here's how this industry actually buys." |
 
 Behind them, an **analyst** researches the market on the web: competitors, market size, pricing, recent funding. It records sourced facts that the panelists must cite.
+
+## The leaderboard dashboard
+
+On claude.ai and in the Claude apps, every pitch can also land on one private dashboard page, from any project or session. It shows:
+- your ideas ranked by their latest Panel Score, with each one's swing band;
+- every pitch's score over time, with rebuttals joined to the pitch they answer;
+- how often each panelist actually says IN, against the rate it's built for;
+- a pitch room for any past pitch: every panelist's vote, bid and closing line, the prove-it milestones and the biggest objections.
+
+Run `/the-panel:dashboard` once. It creates the dashboard from the Dashboard artifact type, loads the page this plugin ships in `dashboard/`, and posts the pitches you've already made. After that, `/the-panel:pitch` and `/the-panel:rebut` post each result when they finish. Because the history lives on claude.ai, it survives cloud sessions that lose their files.
+
+| Command | What it does |
+|---|---|
+| `/the-panel:dashboard` | Open the dashboard, or create it if you don't have one. |
+| `/the-panel:dashboard sync` | Post pitches from this project's and the global ledgers. Pitches whose folders aren't on this machine come over as scores only. |
+| `/the-panel:dashboard setup` | Reload the page after a plugin update. |
+| `/the-panel:dashboard <link>` | Remember which dashboard to post to. |
+
+Claude finds the dashboard by its title, `The Panel Leaderboard`, so there's nothing to configure. To pin a specific one, pass its link as above or set `THE_PANEL_DASHBOARD`. Each pitch is one document, keyed by pitch id, in the dashboard's store at `data/panel/pitches`. It holds the scores, votes, bids and the panel's lines, plus the project's folder name but never its path. The dashboard is private unless you share it from its Share menu.
+
+The Claude Code CLI has no artifact tools, so there the dashboard step is skipped. Run `/the-panel:dashboard sync` later from a claude.ai session that has the same project.
 
 ## How a pitch runs
 
@@ -111,11 +133,13 @@ Every report also shows a **swing band**: the score you'd get if any single pane
 ```
 <your project>/.panel/pitches/<pitch-id>/
   dossier.md, brief.md, insider.md   what the panel read
+  dashboard-doc.json                 what gets posted to the dashboard
   r1/<seat>.json, floor/<seat>.json  each panelist's raw verdict
   report.md                          the full write-up
   score.json, session.json           machine-readable results
 <your project>/.panel/ledger.jsonl   this project's pitch history
 ~/.claude/the-panel/ledger.jsonl     every pitch, across projects
+~/.claude/the-panel/dashboard.json   the saved dashboard link, if any
 ```
 
 Commit `.panel/` if you want the history to travel with the project. This matters in cloud sessions, where your home directory doesn't persist. If you don't want it in git, add it to your `.gitignore`.
@@ -124,7 +148,7 @@ Set `THE_PANEL_HOME` to move the global folder.
 
 ## Tips
 
-- **Fewer permission prompts:** the analyst uses web search. To stop being asked each time, allow `WebSearch` and `WebFetch` in your settings. The skills already pre-approve their own scoring-engine commands.
+- **Fewer permission prompts:** the analyst uses web search. To stop being asked each time, allow `WebSearch` and `WebFetch` in your settings. The skills already pre-approve their own scoring-engine commands. Writes to the dashboard (`ArtifactData`) still ask, so nothing posts to an artifact without your say-so; allow that tool too if you'd rather not be asked.
 - **Tune the scoring:** ask Claude to run the plugin's `scripts/the-panel config --init`, which creates `~/.claude/the-panel/scoring.json`. Any key you set there overrides the defaults, for example `weights`, `tiers` or the seats' rubric weights. Then run `/the-panel:leaderboard --rescore` to see your old pitches under the new rules.
 - **Add a panelist:**
   1. Write `agents/<id>.md`, using an existing persona as the template, and run `python3 tools/sync.py` to copy in the house rules.
@@ -141,6 +165,8 @@ claude --plugin-dir .                        # try it locally
 ```
 
 Don't add a top-level `bin/` directory: claude.ai and Cowork refuse plugins that have one. Skills also stick to the Agent Skills frontmatter fields (`name`, `description`, `allowed-tools`) so the plugin installs everywhere. The lint tests check both.
+
+The dashboard page lives in `dashboard/index.html` and its data source in `dashboard/store.json`. Values from the store are only ever shown with `textContent`; the lint tests check that too.
 
 The house rules all panelists share live in `shared/panel-contract.md` and are copied into each `agents/*.md` by `tools/sync.py`. Edit the contract, never the generated block in the agent files.
 
