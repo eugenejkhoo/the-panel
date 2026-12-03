@@ -61,7 +61,7 @@
     "headline": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 140
+      "maxLength": 200
     },
     "for": {
       "type": "array",
@@ -69,7 +69,7 @@
       "maxItems": 3,
       "items": {
         "type": "string",
-        "maxLength": 240
+        "maxLength": 300
       }
     },
     "against": {
@@ -78,7 +78,7 @@
       "maxItems": 3,
       "items": {
         "type": "string",
-        "maxLength": 240
+        "maxLength": 300
       }
     },
     "deal_breakers": {
@@ -86,12 +86,12 @@
       "maxItems": 3,
       "items": {
         "type": "string",
-        "maxLength": 160
+        "maxLength": 220
       }
     },
     "key_question": {
       "type": "string",
-      "maxLength": 240
+      "maxLength": 300
     },
     "prove_it": {
       "type": "object",
@@ -120,15 +120,15 @@
         "experiment": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 300
+          "maxLength": 450
         },
         "metric": {
           "type": "string",
-          "maxLength": 120
+          "maxLength": 200
         },
         "pass_threshold": {
           "type": "string",
-          "maxLength": 120
+          "maxLength": 200
         },
         "within_days": {
           "type": "integer",
@@ -144,7 +144,7 @@
     "line": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 450
+      "maxLength": 700
     }
   }
 }

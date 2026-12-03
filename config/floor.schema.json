@@ -35,7 +35,7 @@
     },
     "reason": {
       "type": "string",
-      "maxLength": 300
+      "maxLength": 400
     },
     "vote": {
       "type": "string",
@@ -81,7 +81,7 @@
     "line": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 450
+      "maxLength": 700
     }
   }
 }

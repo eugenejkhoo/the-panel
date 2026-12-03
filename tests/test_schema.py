@@ -85,7 +85,7 @@ class Verdicts(unittest.TestCase):
         v["rubric"]["moat"]["evidence"] = ["d3", "Z9"]
         out, res = self.ok(v)
         self.assertEqual(out["vote"], "OUT")
-        self.assertLessEqual(len(out["headline"]), 140)
+        self.assertLessEqual(len(out["headline"]), 200)
         self.assertEqual(len(out["for"]), 3)
         self.assertEqual(out["rubric"]["moat"]["evidence"], ["D3"])
         self.assertGreaterEqual(len(res.warnings), 4)

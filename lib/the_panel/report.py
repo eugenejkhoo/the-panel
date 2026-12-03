@@ -231,6 +231,11 @@ def _seat_rows(result, r1, cfg, brief):
     return rows
 
 
+def _clip(text, n):
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
 def _sentence(text):
     text = text.strip()
     return text if text[-1:] in ".!?" else text + "."
@@ -284,8 +289,9 @@ def render_scoreboard(meta, dossier, result, r1, cfg, brief=None, delta=None, re
     lines.append("PROVE IT: top milestones")
     for p in top_prove_its(r1, cfg, brief):
         unlock = ("unlocks %s from %s" % (usd(p["then_amount_usd"]), p["name"])) if p["then_amount_usd"] else "from %s" % p["name"]
-        lines.append("  * [%s] %s" % (p["category"], p["experiment"]))
-        lines.append("      pass: %s on %s within %d days -> %s" % (p["pass_threshold"], p["metric"], p["within_days"], unlock))
+        lines.append("  * [%s] %s" % (p["category"], _clip(p["experiment"], 220)))
+        lines.append("      measure: %s | pass: %s | within %d days" % (_clip(p["metric"], 80), _clip(p["pass_threshold"], 80), p["within_days"]))
+        lines.append("      -> %s" % unlock)
     if report_path:
         lines.append("-" * W)
         lines.append("Full report: %s" % report_path)
