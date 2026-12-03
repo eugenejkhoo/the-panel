@@ -1,0 +1,13 @@
+{
+ "seat": "hawk",
+ "move": "call_out",
+ "target_seat": "dealmaker",
+ "reason": "Dee wants 25% for 150k; that's a vulture deal.",
+ "vote": "OUT",
+ "amount_usd": 0,
+ "post_money_usd": 0,
+ "instrument": "none",
+ "terms": [],
+ "syndicate_with": [],
+ "line": "Margins or it didn't happen."
+}

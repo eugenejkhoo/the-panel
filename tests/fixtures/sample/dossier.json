@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "title": "PantryPal",
+  "idea_id": "pantrypal",
+  "one_liner": "Snap your fridge, get tonight's dinner plan and a shopping list that cuts food waste.",
+  "stage": "prototype",
+  "customer": "Busy dual-income parents in cities who cook 4+ nights a week.",
+  "problem": "Households throw away ~30% of groceries and spend 20 minutes a night deciding what to cook.",
+  "solution": "A mobile app that recognises ingredients from a photo and plans meals around what expires first.",
+  "revenue_model": "Freemium; USD 6/month premium; grocery affiliate fees.",
+  "ask": { "amount_usd": 500000, "equity_pct": 10, "notes": "18 months of runway" },
+  "evidence": [
+    { "id": "D1", "claim": "Working prototype recognises 40 common ingredients", "grade": 1, "source": "src/vision.ts" },
+    { "id": "D2", "claim": "12 parent interviews, 9 said waste is a weekly frustration", "grade": 1 },
+    { "id": "D3", "claim": "Waitlist of 340 signups from one Reddit post", "grade": 2, "source": "landing page analytics" },
+    { "id": "D4", "claim": "Users will pay USD 6/month", "grade": 0 }
+  ],
+  "assumptions": ["Grocery partners will pay affiliate fees"],
+  "project": { "path": "/tmp/pantrypal", "summary": "Expo app + vision model wrapper", "key_files": ["src/vision.ts"] }
+}

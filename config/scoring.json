@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "bankroll_usd": 1000000,
+  "bid_step_usd": 25000,
+  "min_bid_usd": 50000,
+  "weights": { "capital": 0.40, "votes": 0.30, "rubric": 0.30 },
+  "capital_saturation_fraction": 0.5,
+  "predatory_equity": { "threshold": 0.40, "discount": 0.5 },
+  "evidence_caps": [
+    { "max_grade_below": 1, "cap": 6 },
+    { "max_grade_below": 2, "cap": 7 }
+  ],
+  "grades": {
+    "0": "Founder claim",
+    "1": "Anecdote / prototype",
+    "2": "First-party data",
+    "3": "Third-party verified"
+  },
+  "dimensions": [
+    { "id": "problem", "label": "Problem & Demand", "short": "Prob" },
+    { "id": "market", "label": "Customer & Market", "short": "Mkt" },
+    { "id": "product", "label": "Product & Experience", "short": "Prod" },
+    { "id": "business_model", "label": "Business Model & Unit Economics", "short": "Biz" },
+    { "id": "gtm", "label": "Go-to-Market & Distribution", "short": "GTM" },
+    { "id": "moat", "label": "Moat & Defensibility", "short": "Moat" },
+    { "id": "feasibility", "label": "Feasibility & Execution", "short": "Feas" },
+    { "id": "timing", "label": "Timing & Scale", "short": "Time" }
+  ],
+  "default_seats": ["visionary", "operator", "technologist", "hawk", "moonshot", "dealmaker", "insider"],
+  "seats": {
+    "visionary": {
+      "name": "Theo Marlowe", "title": "The Visionary", "target_in_rate": 0.20,
+      "weights": { "problem": 0.15, "market": 0.10, "product": 0.30, "business_model": 0.05, "gtm": 0.05, "moat": 0.10, "feasibility": 0.10, "timing": 0.15 }
+    },
+    "operator": {
+      "name": "Diane Kessler", "title": "The Operator", "target_in_rate": 0.25,
+      "weights": { "problem": 0.20, "market": 0.20, "product": 0.10, "business_model": 0.20, "gtm": 0.10, "moat": 0.10, "feasibility": 0.05, "timing": 0.05 }
+    },
+    "technologist": {
+      "name": "Marcus Vance", "title": "The Technologist", "target_in_rate": 0.20,
+      "weights": { "problem": 0.05, "market": 0.05, "product": 0.10, "business_model": 0.05, "gtm": 0.05, "moat": 0.25, "feasibility": 0.25, "timing": 0.20 }
+    },
+    "hawk": {
+      "name": "Harlan Graves", "title": "The Hawk", "target_in_rate": 0.15,
+      "weights": { "problem": 0.10, "market": 0.10, "product": 0.05, "business_model": 0.30, "gtm": 0.10, "moat": 0.20, "feasibility": 0.10, "timing": 0.05 }
+    },
+    "moonshot": {
+      "name": "Nova Reyes", "title": "The Moonshot", "target_in_rate": 0.25,
+      "weights": { "problem": 0.15, "market": 0.10, "product": 0.10, "business_model": 0.05, "gtm": 0.05, "moat": 0.10, "feasibility": 0.15, "timing": 0.30 }
+    },
+    "dealmaker": {
+      "name": "Dee Castellano", "title": "The Dealmaker", "target_in_rate": 0.30,
+      "weights": { "problem": 0.10, "market": 0.15, "product": 0.05, "business_model": 0.20, "gtm": 0.35, "moat": 0.05, "feasibility": 0.05, "timing": 0.05 }
+    },
+    "insider": {
+      "name": "The Guest Chair", "title": "The Industry Insider", "target_in_rate": 0.20,
+      "weights": { "problem": 0.15, "market": 0.20, "product": 0.10, "business_model": 0.10, "gtm": 0.10, "moat": 0.10, "feasibility": 0.20, "timing": 0.05 }
+    }
+  },
+  "tiers": [
+    { "min": 80, "label": "Bidding War" },
+    { "min": 65, "label": "Term Sheet" },
+    { "min": 50, "label": "Fundable with Conditions" },
+    { "min": 35, "label": "Come Back with Proof" },
+    { "min": 0, "label": "Long Shot" }
+  ],
+  "zero_in_label": "Everyone's Out",
+  "denylist": [
+    "Steve Jobs", "Jeff Bezos", "Bezos", "Jensen Huang", "Jensen", "Warren Buffett", "Buffett",
+    "Charlie Munger", "Munger", "Kevin O'Leary", "O'Leary", "Mr. Wonderful", "Elon Musk", "Musk",
+    "Mark Cuban", "Shark Tank", "Dragons' Den", "Dragon's Den", "insanely great", "one more thing"
+  ]
+}

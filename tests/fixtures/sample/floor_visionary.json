@@ -1,0 +1,15 @@
+{
+ "seat": "visionary",
+ "move": "team_up",
+ "target_seat": "moonshot",
+ "reason": "Nova and I see the same moment.",
+ "vote": "IN",
+ "amount_usd": 250000,
+ "post_money_usd": 5000000,
+ "instrument": "equity",
+ "terms": [],
+ "syndicate_with": [
+  "moonshot"
+ ],
+ "line": "Together, then."
+}

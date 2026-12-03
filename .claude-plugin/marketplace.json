@@ -1,0 +1,13 @@
+{
+  "name": "the-panel",
+  "description": "The Panel: pitch your ideas to AI investor personas and get an honest, scored verdict.",
+  "owner": { "name": "eugenejkhoo", "url": "https://github.com/eugenejkhoo" },
+  "plugins": [
+    {
+      "name": "the-panel",
+      "source": "./",
+      "description": "Seven AI investor personas vote, bid and score your idea or prototype, then hand you a validation roadmap.",
+      "category": "productivity"
+    }
+  ]
+}
