@@ -1,0 +1,136 @@
+<title>Council: 2027 Venture</title>
+<link rel="stylesheet" href="office.css">
+  <header class="topbar">
+    <div class="brand"><span aria-hidden="true">🏢</span> Agent Council <span id="mode-badge" class="badge" hidden></span></div>
+    <div class="topic" id="topic" title="">No topic yet</div>
+    <ol class="phases" id="phases" aria-label="Phase progress"></ol>
+    <div class="now" id="now"><span id="mode-pill" class="pill">Waiting</span><span id="status-pill" class="pill status">Idle</span></div>
+    <div class="cost" id="cost" title="Spend so far against the session's budget cap">
+      <div class="cost-text"><span id="cost-spent">$0.00</span> / <span id="cost-cap">$10.00</span></div>
+      <div class="meter"><div id="cost-bar"></div></div>
+    </div>
+    <div class="controls">
+      <span id="replay-controls" hidden>
+        <label class="sr-only" for="speed">Playback speed</label>
+        <select id="speed" title="Playback speed">
+          <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+          <option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+        </select>
+        <button id="pause" type="button" title="Pause or resume">⏸</button>
+        <button id="restart" type="button" title="Play from the start">↺</button>
+      </span>
+      <button id="answer-gate" type="button" class="primary pulse" hidden>📞 Answer the team</button>
+      <a id="console-link" href="#" target="_blank" rel="noopener" hidden>Console ↗</a>
+      <button id="new-topic" type="button" hidden>＋ New topic</button>
+      <button id="stop" type="button" class="danger" hidden title="Interrupt the team">■ Stop</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap" id="stage-wrap" aria-label="The office">
+      <div class="stage" id="stage">
+        <svg id="floor" viewBox="0 0 1000 680" width="1000" height="680" aria-hidden="true"></svg>
+        <div id="sprites"></div>
+        <div id="fx"></div>
+      </div>
+      <div id="agent-card" class="agent-card" hidden role="dialog" aria-label="Agent details"></div>
+    </section>
+
+    <aside class="panel" aria-label="Conversation">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="discussion" aria-selected="true">Discussion <span class="count" id="count-discussion"></span></button>
+        <button role="tab" data-tab="activity" aria-selected="false">Activity</button>
+        <button role="tab" data-tab="files" aria-selected="false">Files <span class="count" id="count-files"></span></button>
+      </nav>
+      <div class="chips" id="chips" aria-label="Filter by agent"></div>
+      <div class="feeds">
+        <div id="discussion" class="feed" role="tabpanel"></div>
+        <div id="activity" class="feed" role="tabpanel" hidden></div>
+        <div id="files" class="feed files" role="tabpanel" hidden>
+          <p class="empty">The team's written deliverables appear here when the topic is done.</p>
+        </div>
+        <button id="jump" type="button" class="jump" hidden>↓ New messages</button>
+      </div>
+      <form id="chat" class="chat" autocomplete="off">
+        <textarea id="chat-text" rows="1" placeholder="Message the team as the stakeholder…" aria-label="Message the team"></textarea>
+        <button type="submit" class="primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <dialog id="gate-modal" class="modal">
+    <form method="dialog" id="gate-form">
+      <h2>📞 The team needs your decision</h2>
+      <p class="meta" id="gate-meta"></p>
+      <div class="md" id="gate-summary"></div>
+      <h3>Options</h3>
+      <ul id="gate-options" class="options"></ul>
+      <p><strong>Team recommends:</strong> <span id="gate-rec"></span></p>
+      <p class="why"><strong>Why you:</strong> <span id="gate-why"></span></p>
+      <label for="gate-feedback">Your notes (optional for Approve, used as the reason for Reject or Feedback)</label>
+      <textarea id="gate-feedback" rows="3" placeholder="e.g. Approve, but keep the spend under $3k"></textarea>
+      <div class="actions">
+        <button value="later" type="submit" class="ghost">Later</button>
+        <button value="feedback" type="submit" data-decision="feedback">Send feedback</button>
+        <button value="reject" type="submit" data-decision="reject" class="danger">Reject</button>
+        <button value="approve" type="submit" data-decision="approve" class="primary">Approve</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="approval-modal" class="modal">
+    <form method="dialog" id="approval-form">
+      <h2>Permission needed</h2>
+      <p id="approval-text"></p>
+      <pre id="approval-input"></pre>
+      <label for="approval-reason">Reason if you deny (optional)</label>
+      <input id="approval-reason" type="text">
+      <div class="actions">
+        <button value="deny" type="submit" class="danger">Deny</button>
+        <button value="allow" type="submit" class="primary">Allow</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="budget-modal" class="modal">
+    <form method="dialog" id="budget-form">
+      <h2>💸 Budget reached</h2>
+      <p>The team spent the cap of <strong id="budget-current"></strong>. Raise it to let them continue, or stop here.</p>
+      <label for="budget-new">New cap in US dollars</label>
+      <input id="budget-new" type="number" min="1" step="1" value="15">
+      <div class="actions">
+        <button value="cancel" type="submit" class="ghost">Not now</button>
+        <button value="raise" type="submit" class="primary">Raise the cap</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="start-modal" class="modal">
+    <form method="dialog" id="start-form">
+      <h2>🏢 Give the team a topic</h2>
+      <label for="start-topic">Topic or question</label>
+      <textarea id="start-topic" rows="3" required placeholder="e.g. Should I turn my weekend baking into a small online business?"></textarea>
+      <div class="row">
+        <div>
+          <label for="start-budget">Budget cap (US$)</label>
+          <input id="start-budget" type="number" min="1" step="1" value="10">
+        </div>
+        <div>
+          <label for="start-continue">Build on an earlier run</label>
+          <select id="start-continue"><option value="">— New topic —</option></select>
+        </div>
+      </div>
+      <label class="check"><input id="start-autonomous" type="checkbox"> Autonomous (nobody answers gates; the team proceeds and flags it)</label>
+      <div class="actions">
+        <button value="cancel" type="submit" class="ghost">Cancel</button>
+        <button value="start" type="submit" class="primary">Start the meeting</button>
+      </div>
+    </form>
+  </dialog>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="layout.js"></script>
+<script src="standalone-player.js" data-story="events.json" data-mode="replay" data-catchup="1"></script>
+<script src="office.js"></script>

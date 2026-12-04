@@ -1,0 +1,50 @@
+{
+  "version": "0.1.0",
+  "topic": "Find the best founder-led business to start in 2027 and write its plan. Requirements: one founder can run it fully remotely or virtually; it should reach profit within the first 6 months; then grow to the point of hiring people. No restriction on industry, customer group or demographic.",
+  "slug": "2027-venture",
+  "short_title": "2027 Venture",
+  "created": "2026-12-04T10:39:51",
+  "project": "/home/user/the-panel",
+  "home": "/home/user/the-panel/.agent-council",
+  "playbook": "/home/user/the-panel/.agent-council/playbook",
+  "autonomous": true,
+  "quick": true,
+  "continuing": false,
+  "previous": null,
+  "current": {
+    "phase": "research",
+    "round": 1,
+    "mode": "heads_down",
+    "headline": "Research: niches, time-to-profit, channels, crowding, unit cost, rules",
+    "members": [
+      "researcher",
+      "critic",
+      "tech_advisor"
+    ]
+  },
+  "collected": {
+    "frame/1": [
+      "product_leader",
+      "strategist",
+      "critic",
+      "operator",
+      "tech_advisor"
+    ],
+    "frame/2": [
+      "product_leader",
+      "critic"
+    ]
+  },
+  "transcribed": [
+    "frame/1",
+    "frame/2"
+  ],
+  "gates": 0,
+  "grades": 0,
+  "done": false,
+  "ids": 21,
+  "office": {
+    "built_events": 51
+  },
+  "artifact_url": "https://claude.ai/artifact/Jpa4L1kLNKssg2YSc4L77S"
+}

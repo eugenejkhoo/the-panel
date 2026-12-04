@@ -1,0 +1,5 @@
+The Operator's monthly profit test, reported after the founder draw as the Critic asked, settles our biggest dispute honestly, and the scope keeps us on one excellent bet instead of five mediocre ones. My concern is that criteria 1–5 can't tell a company from a well-paid job: a solo consultancy can reach USD 10k/month at 65% gross margin, because the founder's unpaid hours never show up as a cost. So add a leverage metric: from month 4, founder delivery time is at most 3 h per customer per month and falls every month, so the first hire runs a system rather than becoming a second copy of the founder. Separately, the [Human stakeholder] asked us to "take this to the seven investor personas", so the panel pitch should stay a named deliverable even though it isn't a success criterion.
+
+**Vision fit:** Partial – because the criteria reward revenue and margin but don't yet prove that software, not the founder's hours, does the delivery.
+
+**Vote:** AGREE WITH RESERVATIONS: add the founder-hours-per-customer leverage metric and keep the investor-panel pitch as a named deliverable.
