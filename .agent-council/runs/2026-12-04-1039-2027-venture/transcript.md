@@ -618,3 +618,285 @@ I've changed my mind on price because the Operator's model shows USD 1,500 reach
 **Scrum Master:** ✅ Decided: AnswerLedger, a done-for-you security questionnaire desk for small SaaS firms. USD 1,500/month, client signs off, never attest, E&O in force first; January 2-week test is the go/no-go; target USD 30k/month by Dec 2027. Not human-approved (autonomous run).
 
 **Scrum Master:** Phase 4, Build-out. Question: a sequenced 2027 plan for AnswerLedger: steps, timeframe, budget, 3–5 milestones, risks with mitigations, kill or pivot criteria. Exit: a plan the founder can start on 4 January. Operator, Tech Advisor and Critic, heads-down.
+
+## Build-out – Round 1 (heads-down)
+
+### Operator (`rounds/build_out/r1-operator.md`)
+
+**Position:** AnswerLedger fits inside the USD 15k cap. At most about USD 3.6k of cash is at risk, or USD 9.0k if the USD 4k founder draw starts in January. Profit is not the hard constraint. The pace of new customers is. Every figure is my estimate unless a source is cited. This is not financial, legal or insurance advice.
+
+**Arguments**
+
+**1 · First two weeks** (F = founder, C = contractor, V = vendor)
+
+| Day | Action → output |
+|---|---|
+| Mon 14 Dec | F: buy 3 sending domains and 6 inboxes, set up DMARC, start warming them up. This settles my Strategy worry that warm-up would push the test past day 14 |
+| Tue 15 | F: quick trademark search; form the entity, open the bank account and Stripe. V: request 3 E&O and cyber quotes |
+| Wed 16 | V (lawyer): MSA with liability capped at fees paid, client signs off every answer, we never attest; DPA; NDA |
+| Thu 17 | F: a Drive folder per client; Airtable answer library (answer, evidence, approver, expiry); 1Password for guest logins; Sonnet with citations; our own security pack |
+| 18–23 Dec | F: list 300 SaaS firms (10–150 staff, SOC 2 badge) in 6 batches of 50; list 30 fractional CISOs and auditors; write the emails, a one-page site and a USD 400 pilot checkout |
+| Mon 4 Jan | Seed inbox test (≥70% must land in the inbox); batch 1; 10 partner emails |
+| Tue 5 | Timed CAIQ run 1 against sample policies; batch 2 |
+| Wed 6 | Sort replies, book calls; batch 3 |
+| Thu 7 | CAIQ run 2, reusing the library → hit rate; batch 4 |
+| Fri 8 | Week-1 scorecard; fix the emails; choose the E&O quote |
+| Mon 11 | Batch 5; calls; sell pilots |
+| Tue 12 | Batch 6; start pilot 1 (72 h) |
+| Wed 13 | Partner calls to agree referral terms |
+| Thu 14 | Deliver pilot 1; log review minutes; ask how many questionnaires they get |
+| Fri 15 | **Go/no-go** on the four gates set in Strategy |
+
+**2 · 2027 by month**
+
+*Assumptions (estimates):*
+- **Price:** USD 1,450/month on average. List price is 1,500, and I assume about 1 in 4 customers prepays annually at 10% off. Prepayments are counted as revenue month by month, but the cash arrives up front.
+- **Setup and pilots:** setup fee USD 1,000. Pilots cost USD 400, and half convert to a retainer the next month.
+- **Churn:** none before August, because the first term is 6 months. Then 3 customers leave as their terms end, about 3.7% a month. That is deliberately worse than the 3% target, as a stress test.
+- **Variable costs:** USD 80 per customer per month (the Tech Advisor's USD 50 for tokens and tools, plus about 2% payment fees). USD 40 per pilot. USD 250 partner fee per new retainer.
+- **Fixed costs:** USD 900/month, rising to 1,200 from July.
+- **Quarter-end peaks:** the weekly intake cap is 8 questionnaires before July and 16 after. Above the cap, we charge a USD 250 rush fee and use a contractor paid per questionnaire.
+- **First hire:** USD 1.8k/month (Strategy).
+
+Column key: P = pilots, + = new customers, − = churned, A = active customers.
+
+| Mo | P/+/−/A | MRR | Revenue | Costs | Profit | After draw | Owner · event |
+|---|---|---|---|---|---|---|---|
+| Jan | 2/0/0/0 | 0 | 800 | 980 | −180 | −4,180 | F test; V E&O in force by 29 Jan |
+| Feb | 4/1/0/1 | 1,450 | 4,050 | 1,390 | 2,660 | −1,340 | F first retainer by 15 Feb |
+| Mar | 4/2/0/3 | 4,350 | 8,200 | 1,800 | 6,400 | 2,400 | Quarter-end peak; draw starts |
+| Apr | 4/2/0/5 | 7,250 | 10,850 | 2,210 | 8,640 | 4,640 | C overflow reviewer trained |
+| May | 4/2/0/7 | 10,150 | 13,750 | 2,120 | 11,630 | 7,630 | F written playbook v1 |
+| Jun | 4/2/0/9 | 13,050 | 17,150 | 2,680 | **14,470** | 10,470 | **Profit test passes** (Apr–Jun: 34,740) |
+| Jul | 4/2/0/11 | 15,950 | 19,550 | 4,540 | 15,010 | 11,010 | **Hire 1: C reviewer** |
+| Aug | 6/2/1/12 | 17,400 | 21,800 | 4,700 | 17,100 | 13,100 | First 6-month terms end |
+| Sep | 6/3/0/15 | 21,750 | 28,150 | 5,590 | 22,560 | 18,560 | Quarter-end peak |
+| Oct | 6/3/1/17 | 24,650 | 30,050 | 5,350 | 24,700 | 20,700 | V SOC 2 Type I only if deals require it |
+| Nov | 4/3/0/20 | 29,000 | 33,600 | 5,510 | 28,090 | 24,090 | |
+| Dec | 4/2/1/21 | **30,450** | 35,300 | 5,940 | 29,360 | 25,360 | **USD 30k MRR reached**; quarter-end peak |
+
+*July hire check:*
+- Profit after the draw was at least USD 1.8k in each of April, May and June.
+- Business cash is about USD 24k, more than 3 months of the hire's cost.
+- The playbook is written.
+
+*Sensitivity:* with only 1 new customer a month, June is still profitable, but MRR is about USD 7k in June and about USD 13k in December. The USD 30k target needs about 2.5 new customers a month from July. On the Critic's funnel that is about 900 delivered emails a month, or half that if partners bring the rest.
+
+**3 · Budget**
+- **One-off (estimate): USD 3,000.** Entity and bank 300, contract review 1,500, trademark search and filing 600, domains and site 300, our own security pack 300.
+- **Recurring (estimate): USD 900/month.**
+  - Software 350, outbound email 200, accountant 100.
+  - **E&O and cyber insurance 250. This is an estimate, not a quote:** about USD 3k a year for USD 1M of cover, plausible range USD 1.5–5k.
+  - December prep: about USD 450.
+- **Most cash at risk:**
+  - With the draw deferred to March: 3,000 + 450 + 180 = **USD 3.6k**.
+  - With the draw paid from January: **USD 9.0k**.
+  - Stress case (2-month slip, E&O paid annually up front, draw deferred): about USD 8k.
+  - All three are below the USD 15k cap and the USD 10k loss cap.
+- **Annual prepayments:** keep this cash separate. It is owed back as service, so it is not profit.
+
+**4 · Milestones**
+1. **15 Jan:** go/no-go gates passed.
+2. **15 Feb:** first retainer signed, with E&O already in force (the Critic's condition).
+3. **31 Mar:** at least 5 paying customers, of which at least 3 are on retainer; MRR at least USD 4k.
+4. **30 Jun:** profit test passed; MRR at least USD 10k; library hit rate at least 80% by each customer's second month; founder spends no more than 3 h per customer per month.
+5. **31 Dec:** MRR at least USD 30k; at least 20 customers; churn no more than 3%; no customer above 25% of revenue.
+
+**5 · Kill or pivot**
+- **Day 30 (3 Feb):**
+  - Under 2% positive replies and no paid pilot → switch to RFP security sections.
+  - Only the volume test misses → move to per-questionnaire pricing with a monthly minimum.
+  - E&O cannot be bought for USD 6k a year or less → sign no retainers.
+- **Day 60 (5 Mar):** no retainer signed, or pilot review still over 280 minutes → change the offer.
+- **Day 90 (2 Apr):** fewer than 3 paying customers, or under USD 2k MRR (the Frame criterion) → switch to the fallback. If cumulative losses pass USD 7.5k, freeze spending.
+- **June:**
+  - June profit, or April–June combined, at or below zero → stop or pivot.
+  - MRR under USD 7k, hit rate under 70%, or founder above 3 h per customer → no hire; reprice per questionnaire.
+
+**6 · Second hire trigger** (all of these must hold)
+- The reviewer works at least 70 of about 87 h a month for 2 months running, or the 3-day promise is missed twice in a quarter.
+- Profit after the draw and after hire 1 is at least twice the new hire's cost for 3 months.
+- Cash covers 3 months of both hires.
+- Library hit rate is at least 80%.
+
+The second hire is another part-time reviewer at about USD 1.8k/month. In the model the trigger fires around December 2027 to January 2028: December's reviewer load is about 76 h including the quarter-end peak.
+
+**Evidence / basis:**
+- Unit cost: Tech Advisor (rounds/research/r1-tech-advisor.md).
+- Contractor rates: Researcher (r1-researcher.md).
+- Churn and email funnel: Critic (r1-critic.md).
+- Price, terms and hire cost: the Strategy decision in the decision log.
+- Everything else is my estimate.
+
+**Concerns:**
+- **Margins look better than they are.** The founder's roughly 48 h of delivery in June is unpaid. Valued at USD 75/h, June gross margin is about 71%, still above the 65% floor.
+- **The January test is thin.** The Critic is right that 300 emails show only a direction, so the partner calls are a second signal.
+- **Not approved by the stakeholder.** The founder's security knowledge is unverified.
+
+### Tech Advisor (`rounds/build_out/r1-tech-advisor.md`)
+
+**Position:** Week 1 needs no product. The stack is Google Workspace, Claude 5.5 models on Amazon Bedrock, about 500 lines of Python and 1Password, for about USD 105–320/month up to 7 customers. That is inside the Operator's USD 600 cap. Build our own software only where the review logs show repeated work after customer 5. Security is part of what we sell: we answer our own questionnaire before we send the first one.
+
+**1 · Week-1 stack** (prices read 2026-12-04)
+- **Google Workspace Business Plus:** USD 22/user/month, annual plan. One Shared Drive per client, plus built-in eSignature for client sign-off.
+- **Claude 5.5 on Bedrock:** Sonnet 5.5 at USD 2/10 per million tokens (input/output; cache hits USD 0.10), Opus 5.5 at USD 4/20, Haiku 5.5 at USD 0.10/0.50. Regional endpoints cost 10% more.
+- **Python scripts:** openpyxl for Excel, python-docx for Word.
+- **1Password Teams Starter Pack:** USD 24.95/month, annual, up to 10 users.
+- **YubiKeys:** USD 58 each, one-off.
+- **If the founder can't code:** AutoRFP.ai from USD 199/month.
+
+**Estimate:** about USD 9 in tokens per 250-question questionnaire, with the client's answer library cached.
+
+| USD/month | 1 customer | 7 customers | 20 customers |
+|---|---|---|---|
+| Workspace | 22 | 22 | 44 (2 seats) |
+| 1Password | 25 | 25 | 25 |
+| Claude tokens (est.) | 36 | 250 | 600 |
+| Domain, site, trust page (est.) | 20 | 20 | 20 |
+| SOC 2, spread over 12 months (est.) | – | – | ~1,000 |
+| **Total** | **~105** | **~320** | **~1,690 (5.6% of revenue)** |
+
+**2 · Pipeline** (A = agent, H = human)
+1. **Intake.** A (Haiku) logs format, question count, buyer and due date. H accepts the questionnaire within the weekly intake cap.
+2. **Parse.** A converts Excel and Word into one standard format, keeping dropdowns and character limits. PDFs are read directly. For portals, we export to Excel where the portal allows it; otherwise H works inside the portal. If the question count doesn't match the source, it goes to H.
+3. **Retrieve.** A handles one client per run, using that client's library and documents (SOC 2 report, policies) and never another client's data.
+4. **Draft.** A writes each answer with a citation and a confidence level:
+   - Green: an approved library answer that hasn't expired.
+   - Amber: built from the client's documents.
+   - Red: no source. It becomes a question for the client and is never guessed.
+
+   Opus then checks the whole questionnaire for contradictions.
+5. **Review.** H reads every Amber and Red answer and 10% of Green ones, and logs the minutes spent.
+6. **Sign-off.** The client's named owner approves each answer and e-signs the final version. We never attest.
+7. **Submit.** A writes the answers back into the original file with its formatting. H submits through MFA guest accounts the client delegates to us. Where a portal requires an attestation, the client clicks submit.
+8. **Library update.** A proposes new entries and H approves them, recording approver, date, expiry and source. Question fingerprints go to the cross-client map.
+
+**3 · Security posture**
+- **Per-client isolation:** a separate Shared Drive, library and 1Password vault for each client (the Critic's point). The contractor gets access client by client.
+- **Encryption:** Google encrypts data at rest and in transit. Laptops use full-disk encryption, and temporary files are wiped after each run.
+- **MFA:** YubiKeys enforced on our own accounts. Portals only through named guest accounts the client delegates; we never hold client passwords.
+- **Model providers:**
+  - Bedrock. AWS says it doesn't store prompts or outputs; I saw this only in a search snippet.
+  - Or the Anthropic API with zero data retention (ZDR). ZDR has to be requested from Anthropic's sales team and may not be granted to a small account.
+  - Client data never goes through the Batch API, Files API or code execution, which are not ZDR-eligible. Nor through Fable or Mythos models, which require 30-day retention.
+  - Flagged content can be kept for up to 2 years even under ZDR.
+- **DPA and subprocessors:** Google, AWS, 1Password, and Stripe for billing only.
+- **Our security pack, by 2027-01-31 (about 2 founder days):**
+  - a security overview;
+  - our own CAIQ Lite, completed by our pipeline, which doubles as the sales demo;
+  - the DPA;
+  - a retention rule: client data deleted 30 days after a client leaves;
+  - an incident plan;
+  - the insurance certificate.
+- **SOC 2 Type I:** readiness work from July 2027, report by 2027-10-31. Audit fees run USD 5–20k, and compliance platforms USD 6–15k a year. Bundled offers are reportedly about USD 5–10k, but that is unverified. A pen test only once we have a client-facing app.
+
+**4 · Roadmap**
+- **Q1:** scripts and spreadsheets only, no user interface (Product Leader, Critic).
+- **Q2, after 5 customers:**
+  - an internal review queue with timers;
+  - expiry alerts for library answers;
+  - detectors for the most common questionnaire templates;
+  - a Postgres database for the map.
+- **Q3:** client-by-client access roles for the contractor, and SOC 2. A client sign-off portal only if clients ask for it.
+- **Q4:** buyer playbooks. Predict a buyer's questionnaire and likely follow-up questions while the deal is still open, and seed new clients' libraries from the map.
+- **2028:** RFP security sections and due-diligence requests.
+
+**Why the map is defensible:** it holds buyer questionnaires that aren't public, mapped to standard control IDs, together with which answers buyers accepted or questioned. Drafting tools don't see that outcome data. It becomes useful once at least 85% of new questions match an existing group, which I estimate takes 150–300 questionnaires (Q3–Q4 2027). To be honest, Vanta, Conveyor and SecurityPal see far more questionnaires. The map gives us speed in our niche; it is not a moat. We store question text and control mappings only, never client answers, and contracts must allow even that. This needs legal review; it is not legal advice.
+
+**5 · Milestones and kill signals** (all estimates)
+
+| Milestone | Kill signal |
+|---|---|
+| By 2027-01-15: pipeline runs end to end on the public CAIQ; review takes 280 min or less | More than 20% of incoming files fail to parse, or more than 40% of volume comes through portals that block guest access or export |
+| First pilot: every answer cited or marked Red | Any answer delivered without a citation, or any data crossing between clients: stop intake and disclose |
+| Library hit rate at least 80% by each customer's second month | Hit rate below 60% at a customer's third questionnaire, or median below 70% at month 4: switch to per-questionnaire pricing |
+| Review at most 3 h per customer per month from month 4 | Review minutes don't fall for 3 months in a row |
+| Q3: contractor works alone, with founder rework of 10% or less | Clients change more than 10% of answers at sign-off after month 2 |
+
+**Concerns:**
+- The founder's security literacy is still unverified.
+- workspace.google.com and docs.aws.amazon.com are blocked in this session, so the Workspace and Bedrock points come from search snippets.
+- Some portals forbid submission by third parties.
+
+**Sources (read 2026-12-04):**
+- [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Claude data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
+- [Google Workspace Business editions](https://knowledge.workspace.google.com/admin/getting-started/editions/business-editions) (snippet only)
+- [Google eSignature](https://support.google.com/docs/answer/16704506) (snippet only)
+- [1Password pricing FAQ](https://support.1password.com/cs/business-pricing-faq/) (snippet only)
+- [YubiKey 5 NFC](https://www.yubico.com/us/product/yubikey-5-series/yubikey-5-nfc) (snippet only)
+- [Bedrock data protection](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) (snippet only)
+- [Rippling: SOC 2 for startups](https://www.rippling.com/blog/soc-2-for-startups) (snippet only)
+- [Bright Defense: SOC 2 cost](https://www.brightdefense.com/resources/soc-2-certification-cost/) (snippet only)
+- [Comp AI pricing](https://soc2auditors.org/insights/comp-ai-pricing/) (snippet only; third-party, unverified)
+
+### Critic (`rounds/build_out/r1-critic.md`)
+
+**Position:** The plan holds up, but the biggest risks have changed. They are no longer about delivery. The biggest is now platform absorption, followed by low questionnaire volume. On 19 Mar 2026 Vanta launched a "Customer Trust Agent" that it says handles inbound questionnaires "end-to-end", with intake through its Trust Center. That moves risk 1 to high likelihood and high impact. The Tech Advisor rated this "medium for done-for-you", and I now rate it high for any buyer that already pays for Vanta. I concede one point: I found no sign that Vanta, Drata or Secureframe sells a service where people complete the questionnaires. So the gap is real for buyers who don't use those platforms. This is not legal or insurance advice.
+
+**Risk register**
+
+| # | Risk | Likelihood | Impact | Mitigation | Early warning | Owner |
+|---|---|---|---|---|---|---|
+| 1 | Platform absorption: Vanta or Drata agents draft and route answers (Vanta claims 95% of its answers are accepted) | H | H | Target firms without the questionnaire add-on, or run their Vanta or Drata module for them. Own portal submission, evidence refresh and follow-ups | More than 30% of screened prospects say "our platform does this" | Strategist |
+| 2 | Volume is too low or falling as trust centres spread (Drata claims a 74% drop) | H | H | Screen 20 prospects for volume. Charge per questionnaire with a monthly minimum | Median below 2 questionnaires per customer per month for 2 months | Operator |
+| 3 | Channel fails: buyers distrust an unknown solo vendor, and cold email is degraded | M | H | Referrals from auditors and fractional CISOs. Collect reviews from the first customer on | Under 2% positive replies; no partner referral by day 60 | Founder |
+| 4 | A wrong answer gets past the client's sign-off | M | H | Every answer is cited. With no source, the answer reads "needs client input", never a default yes. Keep a signed approval log | Clients edit more than 10% of answers, or a buyer spots a contradiction | Tech Advisor |
+| 5 | A liability claim lands, and the E&O policy excludes it or buyer contracts demand higher limits | L | H | Policy in force before the first retainer, with wording confirmed to cover drafting errors. Liability capped at fees | The quote excludes "misrepresentation", or a contract asks for more than $1M or unlimited liability | Founder and broker |
+| 6 | A breach of our store of clients' SOC 2 reports and pen tests | M | H | Separately encrypted storage per client. MFA guest accounts only. Security pack. Ready for SOC 2 Type I by month 9 | Our own security review stalls 2 or more deals | Tech Advisor |
+| 7 | Client NDAs forbid sharing documents with AI tools or third parties | M | M | Zero-retention API, a DPA, a published subprocessor list and an opt-in clause | More than 1 in 5 prospects raise it | Tech Advisor |
+| 8 | Review hours don't fall, and work piles up at quarter-end | H | M | Answer-library hit rate of at least 80% by month 2. Intake cap with a rush fee. Contractor trained by April | Month-2 review above 280 minutes per customer; more than 10% of 3-day deadlines missed | Operator |
+| 9 | Clients export the answer library and cancel | M | H | 6-month first term or annual prepayment. Evidence refresh as recurring work | Usage drops in months 3–5 | Product Leader |
+| 10 | Key person: the founder falls ill, burns out or lacks the skills | M | H | Written playbook from week 1. Backup reviewer by April | Founder works more than 50 h/week for 4 weeks | Founder |
+| 11 | Cash runs short: slow ramp, premiums paid upfront | M | M | $1k setup fee, prepayment, $10k cap on cumulative losses | Cumulative loss above $7k by 30 Apr | Operator |
+
+**E&O cost:**
+- At a $1M limit, IT consultants pay about $65–75 a month ($785–899 a year).
+- Cybersecurity professionals pay about $126 a month for E&O plus $130 a month for cyber cover.
+- My inference: we are closer to the second group, so budget about $3k a year.
+
+**Kill or pivot criteria the plan must contain**
+1. **January screen.** At least 10 of 20 prospects get 2 or more questionnaires a month and have no platform module, or don't use it. If fewer than 5 qualify, pivot to running the platforms' modules for their customers, or to the RFP fallback.
+2. **Pilots.** Fewer than 3 paid pilots by day 45, or fewer than 1 in 3 converting to a retainer after 6 pilots, means changing the offer.
+3. **Insurance.** No E&O policy covering drafting errors, at $4k a year or less, by 15 Feb means no retainers are signed.
+4. **Leverage.** At month 4, a hit rate below 60% or review above 3 h per customer means repricing as a services firm. If it is still true at month 6, the path to hiring no longer holds.
+5. **Incidents.** Any breach or claim pauses new sales until the root cause is fixed.
+6. **Profit.** If the June profit test fails, or cumulative loss passes $10k, stop.
+
+**Founder assumptions that stop the plan before January if false**
+- The founder can judge security answers without help: read a SOC 2 Type II report and spot an unsupported "yes" on encryption, SSO or logging. If not, and a reviewer is unaffordable, stop. Review is the product.
+- The founder can set up a business entity that can contract with US buyers and be insured.
+- The founder has $15k of business capital plus about 9 months of living costs, and can work full-time from 4 Jan.
+- No conflict from an employment contract, non-compete or IP clause, for example a current job at a compliance-software vendor.
+- The founder will sell outbound to CTOs and accept carrying capped liability.
+
+**Evidence / basis** (search snippets, read 2026-12-04; insureon.com and securitypalhq.com are blocked in this session):
+- [Vanta, Customer Trust Agent](https://www.vanta.com/resources/vanta-delivers-customer-trust-agent) (launched 19 Mar 2026); [Vanta, questionnaire automation](https://www.vanta.com/products/questionnaire-automation) (vendor claims).
+- [Insureon, IT consultant insurance cost](https://www.insureon.com/technology-business-insurance/it-consultants/cost); [MoneyGeek, E&O cost](https://www.moneygeek.com/insurance/business/e-o-cost/) (2026); [Insureon, cybersecurity insurance](https://www.insureon.com/technology-business-insurance/cybersecurity).
+- [Drata, reduce security questionnaires](https://drata.com/learn/assurance/reduce-security-questionnaires) (vendor claim, undated). Against it, the [Secureframe 2026 benchmark](https://secureframe.com/blog/what-is-a-trust-center) says 70% of organisations still rely heavily on questionnaires.
+- [SecurityPal on Vendr](https://www.vendr.com/marketplace/securitypal): a done-for-you service at about $10k a year (unverified).
+- I found no independent data on trust-centre adoption or on questionnaires per company.
+
+**Concerns:** All the sources are vendor or broker pages, so treat the figures above as estimates, not evidence.
+
+**Scrum Master:** Agreement: plan fits the cap (USD 3.6–9k at risk); June profit test passes; first hire in July; USD 30k MRR in December if 2–3 customers a month. Disagreements: E&O ceiling (Critic USD 4k a year vs Operator 6k); Critic adds a 20-prospect volume screen and rates Vanta’s Customer Trust Agent high risk, so target firms without the questionnaire add-on. Next: vote.
+
+## Build-out – Round 2 (vote)
+
+### Product Leader (`rounds/build_out/r2-product-leader.md`)
+
+The Critic's finding on Vanta's Customer Trust Agent sharpens the bet rather than killing it: the Critic found no platform that sells people to complete, submit and refresh the answers, and the Operator's model still reaches June profit and a July hire with at most USD 3.6–9k at risk. The plan of record names MRR targets but leaves our leverage targets only implied in the kill list. Those targets are a library hit rate of at least 80% by each customer's second month and founder review of at most 3 h per customer per month. Make them June milestones and conditions for the July hire, so the first hire runs a system instead of becoming a second founder. Running clients' Vanta modules would put our library and the Tech Advisor's cross-client map inside Vanta, the same trap that ruled out AR and bookkeeping, so keep that a secondary segment under the 50% single-platform cap from Frame.
+
+**Vision fit:** Strong
+
+**Vote:** AGREE WITH RESERVATIONS: make hit rate ≥80% and founder review ≤3 h per customer per month named June milestones and July-hire conditions; keep the run-their-platform-module segment under 50% of customers.
+
+### Critic (`rounds/build_out/r2-critic.md`)
+
+None of my BLOCK conditions is triggered. No attestation, client sign-off, the liability cap, E&O in force at no more than USD 4k a year before any retainer, the 20-prospect screen, the day-45 pilot gate, the incident pause and the USD 7.5k/10k loss limits are all in. But the founder check is set for "before January", while the 14–23 Dec prep commits most of the USD 3k one-off budget (lawyer, entity, trademark, domains), so run it by Fri 11 Dec and restore the two items it dropped from my list: the founder can work full-time from 4 Jan, and will sell outbound to CTOs and carry capped liability. Two smaller gaps: the E&O gate should require policy wording that covers drafting errors and has no misrepresentation exclusion (risk 5), and the screen has no rule for 5–9 qualifiers; I propose per-questionnaire pricing with a monthly minimum.
+
+**Vote:** AGREE WITH RESERVATIONS: run the founder check by 11 Dec, before any prep spend, and require E&O wording that covers drafting errors.
+
+**Scrum Master:** ✅ Decided: 2027 plan adopted. Founder check by 11 Dec; January test with a 20-prospect screen; first retainer by 15 Feb with E&O in force; June profit with MRR ~USD 13k; July reviewer hire; USD 30k MRR and 20 customers by December. At most USD 3.6–9k at risk.
+
+**Scrum Master:** Retro (quick mode, Scrum Master’s notes). Whole team: Research narrowed the hypothesis instead of confirming it, because the Critic searched for failure data. Roles: the Operator’s costed table settled the price dispute; the Tech Advisor’s unit-cost table was decisive; the Critic’s new evidence (Vanta, March 2026) arrived late, at Build-out; next time ask for competitor launches in Research.

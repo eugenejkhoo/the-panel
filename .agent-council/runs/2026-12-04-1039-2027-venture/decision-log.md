@@ -76,3 +76,44 @@ Topic: Find the best founder-led business to start in 2027 and write its plan. R
   - What does E&O insurance cost?
   - Do trust centres reduce questionnaire volume, as Drata claims (74%)?
   - Is the trademark available?
+
+## Phase 4 · Build-out
+
+- **Decision:** Adopt the Operator's 2027 plan for AnswerLedger, with the Tech Advisor's stack and delivery pipeline and the Critic's risk register.
+  - **Founder check by Fri 11 Dec 2026, before any prep spend.** The founder must be able to:
+    - read a SOC 2 report and spot an unsupported "yes";
+    - contract with and insure a US-facing entity;
+    - cover USD 15k of capital plus about 9 months of living costs;
+    - work full-time from 4 Jan;
+    - sell outbound to CTOs and carry capped liability.
+
+    There must also be no conflict with an employment contract or IP clause.
+  - **Prep, 14–23 Dec:**
+    - warm up sending domains;
+    - set up the entity;
+    - have a lawyer draft the MSA, DPA and NDA, with liability capped at fees paid;
+    - get E&O quotes;
+    - set up the off-the-shelf stack and the security pack;
+    - list 300 target firms and 30 partners.
+  - **January test:** a 2-week test with a 20-prospect volume screen; go/no-go on 15 Jan.
+    - At least 10 of 20 prospects must qualify.
+    - With 5–9 qualifying, switch to per-questionnaire pricing with a monthly minimum.
+    - With fewer than 5, pivot.
+  - **Target customer:** SaaS firms of 10–150 people without a questionnaire add-on. Running a client's own Vanta or Drata module is a secondary segment, capped below 50% of customers.
+  - **Plan of record:**
+    - first retainer by 15 Feb, with E&O in force, at most USD 4k a year, with wording that covers drafting errors;
+    - at least 5 paying customers and at least USD 4k MRR by 31 Mar;
+    - by 30 Jun: profit test passed and MRR at least USD 10k (modelled at about 13k); library hit rate at least 80% by each customer's second month; founder review at most 3 h per customer per month. The last two are also conditions for the July hire;
+    - first hire in July: a contractor reviewer at USD 1.8k/month;
+    - by 31 Dec: MRR at least USD 30k with at least 20 customers;
+    - second reviewer around Dec 2027 to Jan 2028.
+  - **Budget:** USD 3k one-off and USD 900/month recurring. Cash at risk is USD 3.6–9k, under the USD 15k cap.
+  - **Kill/pivot criteria:**
+    - checkpoints on days 30, 45, 60 and 90, and in June;
+    - any breach or claim pauses new sales;
+    - a cumulative loss above USD 7.5k freezes spending; above USD 10k, the business stops.
+- **Rationale:** The Operator's model passes the June profit test with about USD 14.5k profit before the founder draw. Cash at risk peaks at USD 3.6–9k. The Tech Advisor's stack costs about USD 105–320/month up to 7 customers. The Critic's register makes platform absorption and volume the top risks. The plan answers both with a refined target customer, a volume screen and per-questionnaire pricing as the fallback.
+- **Consensus:** Majority with reservations. The Product Leader and the Critic voted AGREE WITH RESERVATIONS, and both sets of reservations are now in the decision.
+- **Dissent:** The E&O ceiling was USD 6k a year in the Operator's plan; the Critic's USD 4k was adopted. The Product Leader warns that running clients' Vanta modules would place our asset inside a platform.
+- **Confidence:** Medium. The ramp of new customers is the hard constraint. At 1 new customer a month, MRR is about USD 13k in December.
+- **Open questions:** the founder check itself (not human-approved); actual E&O quotes; real questionnaire volume per firm; whether the contracts allow the cross-client question map.

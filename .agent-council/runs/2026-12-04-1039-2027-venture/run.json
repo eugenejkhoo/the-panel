@@ -12,15 +12,11 @@
   "continuing": false,
   "previous": null,
   "current": {
-    "phase": "build_out",
+    "phase": "wrap_up",
     "round": 1,
-    "mode": "heads_down",
-    "headline": "Build-out: steps, budget, milestones, kill criteria",
-    "members": [
-      "operator",
-      "tech_advisor",
-      "critic"
-    ]
+    "mode": "wrap_up",
+    "headline": "Assembling the dossier",
+    "members": []
   },
   "collected": {
     "frame/1": [
@@ -49,6 +45,15 @@
     "strategy/2": [
       "product_leader",
       "critic"
+    ],
+    "build_out/1": [
+      "operator",
+      "tech_advisor",
+      "critic"
+    ],
+    "build_out/2": [
+      "product_leader",
+      "critic"
     ]
   },
   "transcribed": [
@@ -56,15 +61,18 @@
     "frame/2",
     "research/1",
     "strategy/1",
-    "strategy/2"
+    "strategy/2",
+    "build_out/1",
+    "build_out/2"
   ],
   "gates": 1,
-  "grades": 0,
-  "done": false,
-  "ids": 47,
+  "grades": 1,
+  "done": true,
+  "ids": 57,
   "office": {
-    "built_events": 124
+    "built_events": 169
   },
   "artifact_url": "https://claude.ai/artifact/Jpa4L1kLNKssg2YSc4L77S",
-  "pending_gate": null
+  "pending_gate": null,
+  "finished": "2026-12-04T11:09:26"
 }
