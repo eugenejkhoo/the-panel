@@ -1,0 +1,9 @@
+# Persistent memory shared across council sessions (mounted at /mnt/memory/team-playbook/).
+# The description is read by the agents, so it is written for them.
+name: team-playbook
+description: >-
+  The council's evolving playbook. process-lessons.md holds lessons on running better
+  discussions (per role and for the whole team); stakeholder-preferences.md holds what the
+  human stakeholder has told the team about their goals, constraints and taste;
+  topics/<slug>.md holds a short summary of each past topic and its decisions. Read it at the
+  start of a session; only the Scrum Master updates it, during the retrospective.

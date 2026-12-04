@@ -1,0 +1,9 @@
+# Cloud sandbox shared by every agent in a council session.
+# Networking is unrestricted so the Researcher, Critic and Tech Advisor can read any
+# public site. That also gives the sandbox itself full egress, so never mount secrets
+# or personal files into a council session.
+name: agent-council
+config:
+  type: cloud
+  networking:
+    type: unrestricted

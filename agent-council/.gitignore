@@ -1,0 +1,8 @@
+# local recordings and downloaded deliverables (may contain your topics and stakeholder notes)
+runs/*
+!runs/.gitkeep
+__pycache__/
+.pytest_cache/
+node_modules/
+.env
+dist/
