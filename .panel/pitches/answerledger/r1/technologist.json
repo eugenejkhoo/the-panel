@@ -1,0 +1,43 @@
+{
+  "seat": "technologist",
+  "vote": "OUT",
+  "amount_usd": 0,
+  "post_money_usd": 0,
+  "instrument": "none",
+  "terms": [],
+  "rubric": {
+    "problem": {"score": 6, "evidence": ["B13", "B14", "B15", "D7"], "note": "Real, recurring pain that people already pay freelancers and fractional CISOs to handle; volume per firm (D11) is unmeasured."},
+    "market": {"score": 4, "evidence": ["B16", "B17", "D11"], "note": "Buyer is clear, but the ~USD 150M ceiling is low-confidence, and nobody knows how many small SaaS firms get 2+ questionnaires a month."},
+    "product": {"score": 4, "evidence": ["D9"], "note": "A sensible service workflow on paper (citations, red flags, client e-sign), but there's no prototype and nothing has been delivered."},
+    "business_model": {"score": 5, "evidence": ["D9", "D4", "D8"], "note": "The margin maths is plausible because tokens are cheap, but review minutes decide the margin and they're estimated, not measured."},
+    "gtm": {"score": 4, "evidence": ["D6", "B11", "B12"], "note": "Cold email plus a partner channel whose members (fractional CISOs, SecurityPal's vCISO arm) sell the same work."},
+    "moat": {"score": 2, "evidence": ["B1", "B2", "B8", "D5"], "note": "About 500 lines of Python over a hosted model. Vanta, Drata and SecurityPal already sell this. The cross-client question map is the only seed, and it doesn't exist yet."},
+    "feasibility": {"score": 5, "evidence": ["D8"], "note": "Easy to build with off-the-shelf tools. Founder security literacy, E&O cover and delegated portal access are all unverified."},
+    "timing": {"score": 3, "evidence": ["B1", "B3", "B4", "D2"], "note": "The model-cost inflection helps incumbents just as much, and they're closing the end-to-end gap during 2027."}
+  },
+  "headline": "A sensible bootstrapped service with nothing proprietary underneath, in the exact lane incumbents are automating. Not a fit for me.",
+  "for": [
+    "The pain is real and people already pay for it: freelancers, fractional CISOs and SecurityPal all sell this work (B12, B15, B8).",
+    "Cheap tokens (D8) mean the cost to serve is mostly human review, so margins could be healthy if library hit rates are real.",
+    "The founder's plan is unusually disciplined: a capped downside, a paid pilot and hard go/no-go thresholds."
+  ],
+  "against": [
+    "It's a thin wrapper: Workspace, a hosted model and a few hundred lines of glue. Anyone, including SecurityPal's offshore team, can copy it in a weekend.",
+    "Vanta's Customer Trust Agent and Drata+SafeBase are moving to end-to-end handling (B1, B3), which shrinks the 'someone still has to run it' gap.",
+    "It's explicitly a services business with no venture ambitions, so platform or ecosystem upside isn't part of the plan."
+  ],
+  "deal_breakers": [
+    "Nothing proprietary underneath: the hard part is hard for nobody.",
+    "No why-now that favours a solo service over the incumbent platforms riding the same inflection."
+  ],
+  "key_question": "After 5 customers, does the cross-client question map actually raise first-pass accuracy on new buyers' questionnaires, or is every client a fresh library?",
+  "prove_it": {
+    "category": "technical",
+    "experiment": "Run the pipeline on 5 real questionnaires (at least 2 SIG/CAIQ and 3 custom) from 3 different clients or volunteers, using their real SOC 2 reports and policies. Have an independent security reviewer grade every answer.",
+    "metric": "Share of answers that are green or amber and accepted unchanged by the reviewer, with zero unsupported 'yes' answers; reviewer minutes per questionnaire; measurable reuse of question mappings across clients",
+    "pass_threshold": "70% or more accepted unchanged, zero unsupported attestations, under 120 review minutes per questionnaire, and at least 30% of questions on the third client's form matched from earlier clients' maps",
+    "within_days": 30,
+    "then_amount_usd": 100000
+  },
+  "line": "Picture three layers: the model, the workflow and the data. You rent the model and the workflow is a weekend build, so all of your value would have to sit in a cross-client map of buyer questionnaires, and that layer doesn't exist yet. Meanwhile Vanta and Drata are shipping the end-to-end version as a checkbox. Run it as a profitable service if you like, but show me the hard part before I'd bet on it as a company. I'm out."
+}

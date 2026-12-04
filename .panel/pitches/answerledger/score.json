@@ -1,0 +1,500 @@
+{
+  "score": 10.07,
+  "tier": "Everyone's Out",
+  "components": {
+    "C": 0.0,
+    "V": 0.0,
+    "M": 0.3357
+  },
+  "mean_w": 4.021,
+  "n": 7,
+  "in_count": 0,
+  "committed_usd": 0,
+  "effective_usd": 0,
+  "swing": [
+    10.07,
+    18.93
+  ],
+  "seats": {
+    "visionary": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 4.25,
+      "rubric": {
+        "problem": {
+          "raw": 6,
+          "score": 6,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 0
+        },
+        "business_model": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "gtm": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 2,
+          "score": 2,
+          "capped": false,
+          "best_grade": 3
+        },
+        "feasibility": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "timing": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        }
+      }
+    },
+    "operator": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 4.55,
+      "rubric": {
+        "problem": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 0
+        },
+        "business_model": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "gtm": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 3,
+          "score": 3,
+          "capped": false,
+          "best_grade": 3
+        },
+        "feasibility": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "timing": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 3
+        }
+      }
+    },
+    "technologist": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 3.7,
+      "rubric": {
+        "problem": {
+          "raw": 6,
+          "score": 6,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 0
+        },
+        "business_model": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "gtm": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 2,
+          "score": 2,
+          "capped": false,
+          "best_grade": 2
+        },
+        "feasibility": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "timing": {
+          "raw": 3,
+          "score": 3,
+          "capped": false,
+          "best_grade": 3
+        }
+      }
+    },
+    "hawk": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 4.0,
+      "rubric": {
+        "problem": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 3
+        },
+        "business_model": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 1
+        },
+        "gtm": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 2,
+          "score": 2,
+          "capped": false,
+          "best_grade": 3
+        },
+        "feasibility": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 3
+        },
+        "timing": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        }
+      }
+    },
+    "moonshot": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 3.55,
+      "rubric": {
+        "problem": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 3,
+          "score": 3,
+          "capped": false,
+          "best_grade": 0
+        },
+        "business_model": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "gtm": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 2,
+          "score": 2,
+          "capped": false,
+          "best_grade": 3
+        },
+        "feasibility": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 3
+        },
+        "timing": {
+          "raw": 3,
+          "score": 3,
+          "capped": false,
+          "best_grade": 3
+        }
+      }
+    },
+    "dealmaker": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 4.3,
+      "rubric": {
+        "problem": {
+          "raw": 6,
+          "score": 6,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 3
+        },
+        "business_model": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 3
+        },
+        "gtm": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 2,
+          "score": 2,
+          "capped": false,
+          "best_grade": 3
+        },
+        "feasibility": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": -1
+        },
+        "timing": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 2
+        }
+      }
+    },
+    "insider": {
+      "r1": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none"
+      },
+      "final": {
+        "vote": "OUT",
+        "amount_usd": 0,
+        "post_money_usd": 0,
+        "instrument": "none",
+        "terms": []
+      },
+      "moved": false,
+      "move": null,
+      "W": 3.8,
+      "rubric": {
+        "problem": {
+          "raw": 5,
+          "score": 5,
+          "capped": false,
+          "best_grade": 1
+        },
+        "market": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "product": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": -1
+        },
+        "business_model": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 1
+        },
+        "gtm": {
+          "raw": 3,
+          "score": 3,
+          "capped": false,
+          "best_grade": 2
+        },
+        "moat": {
+          "raw": 2,
+          "score": 2,
+          "capped": false,
+          "best_grade": 2
+        },
+        "feasibility": {
+          "raw": 4,
+          "score": 4,
+          "capped": false,
+          "best_grade": 3
+        },
+        "timing": {
+          "raw": 3,
+          "score": 3,
+          "capped": false,
+          "best_grade": 3
+        }
+      }
+    }
+  },
+  "pitch_id": "answerledger",
+  "scoring_hash": "ae0408f5dc",
+  "delta": null,
+  "finalized_at": "2026-12-04T11:14:37+00:00"
+}
