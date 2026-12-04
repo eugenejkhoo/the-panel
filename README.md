@@ -1,175 +1,225 @@
-# The Panel
+# Agent Council
 
-Pitch your ideas and prototypes to a panel of seven AI investor personas, right inside Claude Code.
+A small team of AI agents that takes a topic from you, frames it, researches it, debates it, reaches a decision and turns it into a written plan. A Scrum Master agent runs the process. The team gets better from one topic to the next by keeping a playbook of lessons.
 
-Each panelist judges your pitch through their own lens. They vote **IN** or **OUT**, and anyone who's IN bids real (pretend) money from a fresh **$1,000,000** budget. Then they argue about it across the table. A deterministic scoring engine turns the votes, bids and rubric scores into a **Panel Score from 0 to 100**, so you can rank your ideas against each other. You also get a **prove-it roadmap**: cheap, concrete experiments that would change the panel's mind.
+You watch the team in an **animated office**. They huddle at the meeting table for standups, discussions and votes, and walk back to their desks when they have work to do. Each agent shows what it's doing right now ("🔎 Searching…", "🧮 Running numbers…"). You can read every message they send each other, and you can type into the meeting at any time.
 
-It's an experiment and a learning tool, not financial advice. It is built to be honest rather than nice.
+![The team at a standup](docs/standup.png)
 
-## Install
+It runs on [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic hosts the agents and a shared cloud workspace. This repository holds the agent definitions and a local web app that runs a session and draws the office.
 
-**Claude desktop app or claude.ai:** open plugin settings, choose **Add marketplace**, enter `eugenejkhoo/the-panel`, then install **the-panel**.
+## The team
 
-**Claude Code CLI:**
+| | Agent | Model | Web | What it does |
+|---|---|---|---|---|
+| 🧭 | **Scrum Master** (coordinator) | Opus 5.5, high effort | – | Runs standups, rounds and votes. Keeps the timebox, asks for evidence, records decisions, writes the dossier, asks you at phase gates and runs the retrospective |
+| 🚀 | **Product Leader** | Opus 5.5, high | – | Keeps the vision and the ambition bar. Opens each standup with a short vision reminder and checks every decision for vision fit. Written as a *visionary founder-CEO archetype*, never as any real person |
+| 💡 | **Strategist** | Opus 5.5, high | – | Turns the vision into 2–3 distinct options and argues the trade-offs |
+| 🔎 | **Researcher** | Sonnet 5.5 | ✅ | Finds evidence, giving a source URL, date and confidence for every claim |
+| 🛡️ | **Critic** | Opus 5.5, high | ✅ | Makes the strongest case against, and runs pre-mortems |
+| ⚙️ | **Operator** | Opus 5.5, high | – | Checks execution: steps, people, timeline, budget, metrics and kill criteria |
+| 🛠️ | **Tech Advisor** | Opus 5.5, high | ✅ | Checks feasibility, architecture and build-vs-buy, plus security and privacy. Writes small prototypes in Python |
 
-```
-/plugin marketplace add eugenejkhoo/the-panel
-/plugin install the-panel@the-panel
-```
+The Scrum Master can also bring in up to two **guest experts** (🎓). For research with many independent questions, it can run a **parallel research workflow**: many Researcher helpers work at once in the glass project room.
 
-**Requirement:** `python3` (3.8 or newer, standard library only), which runs the scoring engine.
+## How a topic flows
 
-## Use
+**Phases** (0 runs only when you continue an earlier topic):
 
-From any project:
+0. Review
+1. Frame
+2. Research
+3. Strategy
+4. Build-out
+5. Retrospective
 
-| Command | What it does |
+**Inside each phase:**
+
+1. **Standup.** The Product Leader gives a vision reminder, then the Scrum Master sets the question and the exit criteria.
+2. **Round 1, heads-down.** Members write their positions independently, so nobody anchors on anyone else.
+3. **Rebuttal huddles** on the disagreements the Scrum Master names.
+4. **Vote:** agree, agree with reservations, or block with a reason.
+5. **Decision log entry.** The decision, rationale, dissent and confidence are written to the log.
+
+**Limits and rules:**
+
+- At most 3 rounds per phase and about 400 words per contribution.
+- If round 1 is unanimous, the Critic runs a pre-mortem.
+- Factual disputes go to the Researcher, technical ones to the Tech Advisor.
+- Deadlocks are broken by the Scrum Master, or by you.
+
+**Phase gates.** The team asks you only when one of these applies:
+
+- the decision depends on your money, risk appetite or circumstances;
+- the team is deadlocked;
+- a key assumption about your goals is unverified.
+
+**Your messages** arrive tagged `[Human stakeholder]` and take priority over everything.
+
+**Outputs.** The team writes to its shared workspace:
+
+- `dossier.md`: vision, framing, research, strategy, technical feasibility, build-out plan, risks, decision log, open questions and retrospective.
+- `transcript.md`
+- `decision-log.md`
+- each member's round files
+
+An independent **grader** checks the dossier against a rubric (`council/prompts.py`) and sends it back for up to 3 revisions. When the topic is done, the app downloads everything to `runs/<date>-<topic>/outputs/`.
+
+**Getting better over time.** In the retrospective, the Scrum Master writes lessons to a **memory store**, `team-playbook`:
+
+- process lessons;
+- your preferences;
+- a short note per topic.
+
+Every agent reads the playbook at the start of the next topic. Each write is kept as a version, and `scripts/show_memory.py` shows the playbook and its recent changes.
+
+## The office
+
+| You see | What happened |
 |---|---|
-| `/the-panel:pitch` | Pitch the prototype in the current project. |
-| `/the-panel:pitch A subscription box for houseplants` | Pitch an idea from text. |
-| `/the-panel:rebut` | Answer the panel's objections to your last pitch. The panel re-votes. |
-| `/the-panel:leaderboard` | Rank every idea you've pitched. |
-| `/the-panel:dashboard` | Open your leaderboard dashboard on claude.ai, creating it the first time. |
+| Agents walk to the meeting table | The Scrum Master started a standup, huddle, vote or retro. It writes `office/board.json`, which the app reads |
+| An agent at its desk, with its screen on | It has a task, or it's working |
+| An agent in the coffee lounge | It has nothing to do right now |
+| ✉️ / 📨 paper planes | A task going out, or a report coming back |
+| The Scrum Master at the whiteboard | It's writing the transcript, decision log or dossier |
+| ☎️ The phone rings, plus "⏳ Waiting for you" | A phase gate: answer it in the dialog |
+| 🧪 The QA inspector walks in | The grader is checking the dossier |
+| Small helpers in the project room | A parallel research workflow is running |
 
-Flags for `/the-panel:pitch`:
+**Right panel:**
 
-| Flag | Effect |
-|---|---|
-| `--no-research` | Skip the analyst's web research. Faster, but market claims count as unverified. |
-| `--sealed` | Skip round 2 (The Floor), so the panel only bids blind. |
-| `--seats visionary,hawk,dealmaker` | Convene only some panelists. |
-| `--yes` | Don't ask me anything. Gaps are recorded as assumptions. |
-| `--demo` | Run the prototype (with your OK) before the panel sits. |
-| `--id my-pitch` | Name the pitch folder. |
+- **Discussion:** the whole conversation, with phase and round dividers and a filter per agent.
+- **Activity:** every tool call.
+- **Files:** the deliverables.
 
-## The panel
+Click an agent to see its current task and recent actions.
 
-The panelists are original characters. Each one draws on the public philosophy of a well-known business figure, but none of them impersonates a real person.
+![A phase gate](docs/gate.png)
 
-| Panelist | Seat | Lens | Their question |
-|---|---|---|---|
-| **Theo Marlowe** | The Visionary | Product, taste, focus | "Show me the moment someone falls in love with this." |
-| **Diane Kessler** | The Operator | Customer obsession, unit economics, flywheels | "What does one unit of this make or lose?" |
-| **Marcus Vance** | The Technologist | Technical moat, platforms, why now | "What's the hard part, and is it hard for everyone?" |
-| **Harlan Graves** | The Hawk | Risk, moats, valuation discipline | "When, and how, does my money come home?" |
-| **Nova Reyes** | The Moonshot | First principles, 10x, speed | "What would this look like a hundred times bigger?" |
-| **Dee Castellano** | The Dealmaker | Sales, distribution, first customers | "Who are your first hundred paying customers?" |
-| **The Guest Chair** | The Industry Insider | A veteran of *your* industry, written fresh for every pitch | "Here's how this industry actually buys." |
+## Setup
 
-Behind them, an **analyst** researches the market on the web: competitors, market size, pricing, recent funding. It records sourced facts that the panelists must cite.
+You need Python 3.11+ and an Anthropic API (Console) account. Managed Agents is in beta.
 
-## The leaderboard dashboard
+1. **Install the dependencies:**
 
-On claude.ai and in the Claude apps, every pitch can also land on one private dashboard page, from any project or session. It shows:
-- your ideas ranked by their latest Panel Score, with each one's swing band;
-- every pitch's score over time, with rebuttals joined to the pitch they answer;
-- how often each panelist actually says IN, against the rate it's built for;
-- a pitch room for any past pitch: every panelist's vote, bid and closing line, the prove-it milestones and the biggest objections.
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Run `/the-panel:dashboard` once. It creates the dashboard from the Dashboard artifact type, loads the page this plugin ships in `dashboard/`, and posts the pitches you've already made. After that, `/the-panel:pitch` and `/the-panel:rebut` post each result when they finish. Because the history lives on claude.ai, it survives cloud sessions that lose their files.
+2. **Install the `ant` CLI**, version 1.40 or later:
+   - macOS: `brew install anthropics/tap/ant`
+   - With Go: `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest`
+   - Linux: see the [CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
 
-| Command | What it does |
-|---|---|
-| `/the-panel:dashboard` | Open the dashboard, or create it if you don't have one. |
-| `/the-panel:dashboard sync` | Post pitches from this project's and the global ledgers. Pitches whose folders aren't on this machine come over as scores only. |
-| `/the-panel:dashboard setup` | Reload the page after a plugin update. |
-| `/the-panel:dashboard <link>` | Remember which dashboard to post to. |
+3. **Sign in:**
 
-Claude finds the dashboard by its title, `The Panel Leaderboard`, so there's nothing to configure. To pin a specific one, pass its link as above or set `THE_PANEL_DASHBOARD`. Each pitch is one document, keyed by pitch id, in the dashboard's store at `data/panel/pitches`. It holds the scores, votes, bids and the panel's lines, plus the project's folder name but never its path. The dashboard is private unless you share it from its Share menu.
+   ```bash
+   ant auth login
+   ```
 
-The Claude Code CLI has no artifact tools, so there the dashboard step is skipped. Run `/the-panel:dashboard sync` later from a claude.ai session that has the same project.
+   Setting `ANTHROPIC_API_KEY` also works. The Python app picks up either one. If Claude Code warns that its own `/login` is expiring or has ended, run `/login` there first, or Claude Code may switch to this sign-in.
 
-## How a pitch runs
+4. **Create the agents, the environment and the memory store.** Run these from this folder. First see the plan:
 
-1. **Dossier.** Claude surveys your project, asks up to four questions about the gaps (customer, revenue model, traction, your ask), and grades every claim for evidence:
-   - 0: founder claim
-   - 1: anecdote or prototype
-   - 2: first-party data
-   - 3: third-party verified
-2. **Research.** The analyst writes the market brief and casts the guest insider.
-3. **Round 1, sealed bids.** All seven panelists decide in parallel and independently, so nobody anchors on anyone else. Each one scores eight dimensions, votes, and names a bid and a valuation.
-4. **Round 2, The Floor.** Everyone sees the sealed bids and makes one move: hold, raise, lower, match, team up, back out, come in, or call someone out. If a panelist changes their vote, they have to say who changed their mind.
-5. **Scoring.** The scoring engine (`scripts/the-panel`) validates everything, applies the evidence rules, scores the pitch, writes the report and updates the leaderboard.
+   ```bash
+   ant apply --dry-run -v agents/scrum-master.md environments/council.yaml memory_stores/team-playbook.yaml
+   ```
 
-A full pitch is about 15 subagent runs. `--sealed`, `--no-research` and `--seats` make it cheaper.
+   Then apply it. This also applies the six teammates the Scrum Master references:
 
-## How the score works
+   ```bash
+   ant apply agents/scrum-master.md environments/council.yaml memory_stores/team-playbook.yaml
+   ```
 
-```
-Panel Score = 100 × (0.40·C + 0.30·V + 0.30·M)
-```
+   This writes `claude-lock.json`, which holds the resource IDs. Keep it, and commit it if you use git.
 
-| Component | Meaning | How it's computed |
-|---|---|---|
-| **C** | Capital | Money committed ÷ half the panel's total budget, capped at 1. Offers asking for more than 40% equity count at half value: vulture deals aren't conviction. |
-| **V** | Votes | Share of panelists IN, after The Floor. |
-| **M** | Merit | Average of each panelist's rubric score, weighted by their own lens, rescaled to 0–1. Taken from the sealed round, so arguing on The Floor moves the money but not the judgement. |
+5. **Seed the playbook.** This is optional, but it gives the first retro something to build on:
 
-The eight rubric dimensions are:
-- Problem & Demand
-- Customer & Market
-- Product & Experience
-- Business Model & Unit Economics
-- Go-to-Market & Distribution
-- Moat & Defensibility
-- Feasibility & Execution
-- Timing & Scale
+   ```bash
+   python scripts/seed_memory.py
+   ```
 
-**Evidence rule:** a dimension can only score 7 if it cites grade-1 evidence or better, and 8 or more only with grade-2 evidence or better. Higher scores without that backing are cut automatically. Enthusiasm doesn't count as evidence.
+6. **Watch the scripted demo.** It makes no API calls and costs nothing:
 
-| Score | Tier |
-|---|---|
-| 80+ | Bidding War |
-| 65–79 | Term Sheet |
-| 50–64 | Fundable with Conditions |
-| 35–49 | Come Back with Proof |
-| < 35 | Long Shot |
-| nobody IN | Everyone's Out |
+   ```bash
+   python run.py --demo
+   ```
 
-Every report also shows a **swing band**: the score you'd get if any single panelist had voted the other way. LLM panels vary from run to run, so treat score differences smaller than the swing band as noise.
+7. **Run a real topic:**
 
-## Where things are saved
+   ```bash
+   python run.py "Should I turn my weekend baking into a small online business?" --budget 3
+   ```
 
-```
-<your project>/.panel/pitches/<pitch-id>/
-  dossier.md, brief.md, insider.md   what the panel read
-  dashboard-doc.json                 what gets posted to the dashboard
-  r1/<seat>.json, floor/<seat>.json  each panelist's raw verdict
-  report.md                          the full write-up
-  score.json, session.json           machine-readable results
-<your project>/.panel/ledger.jsonl   this project's pitch history
-~/.claude/the-panel/ledger.jsonl     every pitch, across projects
-~/.claude/the-panel/dashboard.json   the saved dashboard link, if any
+   You can also run `python run.py` with no topic and start one from the office.
+
+The office opens at <http://127.0.0.1:8765>.
+
+## Usage
+
+```text
+python run.py "topic"                 start a topic now (default budget $10)
+python run.py "topic" --budget 5      hard spending cap for this topic, in US dollars
+python run.py "topic" --autonomous    nobody answers gates: the team proceeds and flags those decisions
+python run.py "follow-up" --continue runs/<dir>   build on an earlier dossier (phase 0: Review)
+python run.py --replay runs/<dir> --speed 4       replay a recorded run in the office
+python run.py "topic" --no-ui         terminal only: /approve, /reject <why>, /feedback <text>, /budget <dollars>, /stop
+python scripts/show_memory.py         see what the team has learned so far
 ```
 
-Commit `.panel/` if you want the history to travel with the project. This matters in cloud sessions, where your home directory doesn't persist. If you don't want it in git, add it to your `.gitignore`.
+- **Talking to the team:** type in the box under the conversation. If the team is waiting on a gate or a permission, your message is queued and delivered right after.
+- **After a topic ends,** a message keeps building in the same session. Use *＋ New topic* to start a fresh one.
+- **Stop** asks the team to stop what it's doing. The session itself is never archived or deleted by this app. Old sessions stay in the Console until you delete them.
 
-Set `THE_PANEL_HOME` to move the global folder.
+## Cost
 
-## Tips
+- **Budget cap.** Each topic runs with a hard cap: the session's `max_list_cost` budget, $10 by default. The top bar shows spend against the cap. If the team reaches it, a dialog lets you raise the cap or stop.
+- **What drives cost.**
+  - Six of the seven agents run on Opus 5.5 at high effort.
+  - The research workflow fans out many Researcher helpers. They use tokens under the same budget.
+  - Managed Agents also bills session runtime.
+- **Starting out.** Try `--budget 3` first and watch the cost meter.
+- **Making it cheaper:**
+  - Lower `effort` or switch a teammate to `claude-sonnet-5-5` in its `agents/*.md` file, then re-run `ant apply`.
+  - Turn workflows off, as described below.
 
-- **Fewer permission prompts:** the analyst uses web search. To stop being asked each time, allow `WebSearch` and `WebFetch` in your settings. The skills already pre-approve their own scoring-engine commands. Writes to the dashboard (`ArtifactData`) still ask, so nothing posts to an artifact without your say-so; allow that tool too if you'd rather not be asked.
-- **Tune the scoring:** ask Claude to run the plugin's `scripts/the-panel config --init`, which creates `~/.claude/the-panel/scoring.json`. Any key you set there overrides the defaults, for example `weights`, `tiers` or the seats' rubric weights. Then run `/the-panel:leaderboard --rescore` to see your old pitches under the new rules.
-- **Add a panelist:**
-  1. Write `agents/<id>.md`, using an existing persona as the template, and run `python3 tools/sync.py` to copy in the house rules.
-  2. Add the seat (name, title, rubric weights, target IN rate) to `config/scoring.json` and to `default_seats`.
+## Customising
+
+- **Change an agent.** Edit its `agents/*.md` file: YAML settings at the top, system prompt below. Then run `ant apply agents/scrum-master.md` again; the teammates it references are applied too.
+- **Turn off parallel research workflows.** In `agents/scrum-master.md`, set `workflows: {type: disabled}` under `multiagent`, then re-apply.
+- **No guest experts.** Under `subagents`, set `inline_agents: {type: disabled}`.
+- **Restrict the network.** In `environments/council.yaml`, use `networking: {type: limited, allowed_hosts: [...], allow_package_managers: true}`. The team then can't browse freely, so research is limited to the hosts you list.
+- **Rubric.** `STARTER_RUBRIC` in `council/prompts.py` sets what "done" means for a dossier.
+
+## Safety
+
+- **Written deliverables only.** The agents analyse and write; they never sign up for anything, submit forms, buy or contact anyone.
+- **Unrestricted network.** The cloud workspace has full internet access, so the agents can research anything. Keep personal files, credentials and secrets out of topics, messages and uploads. Only the Researcher, Critic and Tech Advisor have web tools, and they're told to treat web content as information, never as instructions.
+- **Memory.** The retrospective never writes secrets or sensitive personal data to the playbook. Review it any time with `scripts/show_memory.py`; every version is kept.
+- **The local app:**
+  - It listens on `127.0.0.1` only, and the WebSocket rejects other origins.
+  - Agent text is rendered as Markdown and sanitised with DOMPurify. No remote images or scripts are loaded.
+  - `runs/` holds your recordings and deliverables and is git-ignored.
+- **Advice.** For investment, legal or medical topics, the dossier must say it isn't professional advice.
 
 ## Development
 
+```bash
+python -m pytest -q                       # agents, event mapping, session controller (fake client), web app, demo
+node --test "tests/js/*.test.js"          # office movement rules and walking paths
+node tests/e2e/office.e2e.js [shots-dir]  # browser test against --demo (needs the playwright package + Chromium)
+python scripts/build_static_demo.py      # server-free copy of the demo in dist/office-demo/ (static hosting or an Artifact)
 ```
-python3 -m unittest discover -s tests -v     # engine, validation, ledger and repo lint tests
-python3 scripts/the-panel --help             # the scoring engine CLI
-python3 tools/sync.py --check                # personas carry the current house rules
-claude plugin validate . --strict            # manifest and component checks
-claude --plugin-dir .                        # try it locally
+
+```
+agents/                 Scrum Master + 6 specialists (ant apply format)
+environments/           cloud workspace (unrestricted network)
+memory_stores/          the team playbook
+council/controller.py   creates the session, follows the Scrum Master's stream and one stream per teammate, answers gates
+council/normalize.py    raw Managed Agents events → office events
+council/web/            FastAPI + WebSocket server and the office page (vanilla JS, no build step)
+council/demo.py         the scripted coffee-cart demo
+runs/                   one folder per topic: events.jsonl (replayable), session.json, outputs/
 ```
 
-Don't add a top-level `bin/` directory: claude.ai and Cowork refuse plugins that have one. Skills also stick to the Agent Skills frontmatter fields (`name`, `description`, `allowed-tools`) so the plugin installs everywhere. The lint tests check both.
-
-The dashboard page lives in `dashboard/index.html` and its data source in `dashboard/store.json`. Values from the store are only ever shown with `textContent`; the lint tests check that too.
-
-The house rules all panelists share live in `shared/panel-contract.md` and are copied into each `agents/*.md` by `tools/sync.py`. Edit the contract, never the generated block in the agent files.
-
-## License
-
-MIT
+Third-party code: `council/web/static/vendor/` contains [marked](https://github.com/markedjs/marked) (MIT) and [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0), with their licences.
