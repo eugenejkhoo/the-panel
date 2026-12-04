@@ -12,13 +12,15 @@
   "continuing": false,
   "previous": null,
   "current": {
-    "phase": "research",
+    "phase": "strategy",
     "round": 1,
     "mode": "heads_down",
-    "headline": "Research: niches, time-to-profit, channels, crowding, unit cost, rules",
+    "headline": "Strategy: options compared, one recommended",
     "members": [
-      "researcher",
+      "strategist",
+      "product_leader",
       "critic",
+      "operator",
       "tech_advisor"
     ]
   },
@@ -33,18 +35,24 @@
     "frame/2": [
       "product_leader",
       "critic"
+    ],
+    "research/1": [
+      "researcher",
+      "critic",
+      "tech_advisor"
     ]
   },
   "transcribed": [
     "frame/1",
-    "frame/2"
+    "frame/2",
+    "research/1"
   ],
   "gates": 0,
   "grades": 0,
   "done": false,
-  "ids": 21,
+  "ids": 32,
   "office": {
-    "built_events": 51
+    "built_events": 77
   },
   "artifact_url": "https://claude.ai/artifact/Jpa4L1kLNKssg2YSc4L77S"
 }

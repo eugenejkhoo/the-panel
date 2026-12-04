@@ -237,3 +237,157 @@ I accept the Operator's before-pay profit test now that the result after a USD 4
 **Scrum Master:** ✅ Decided: B2B niche, remote, outcome-priced; profit test June 2027 (before and after a USD 4k founder draw); leverage metric ≤3 h/customer/month; first hire by Oct 2027 only if self-funded with 3 months of cash and delivery written down.
 
 **Scrum Master:** Phase 2, Research. Question: answer the seven Frame questions with sources, dates and confidence, and shortlist 3–5 niches. Exit: sourced findings, with conflicts and unknowns named. Researcher takes all questions; Critic brings counter-evidence; Tech Advisor covers unit cost, provider terms and regulation.
+
+## Research – Round 1 (heads-down)
+
+### Researcher (`rounds/research/r1-researcher.md`)
+
+**Researcher · Frame Q1, 2, 3, 4, 7 · 2026-12-04 · Region: US/UK/EU buyers.** I could run only a few search-snippet queries and opened no full pages. Most sources are vendor blogs, so confidence is low to medium throughout. Nothing here is professional advice.
+
+**Q1 · Segments, prices and shortlist**
+- Fact: Published AI-automation agency retainers cluster at USD 500–8,000/month. Productized packages are typically USD 1,800–4,500/month. Mid-market retainers are USD 1,500–4,000 plus a USD 5–20k setup fee. Maintenance retainers are USD 500–2,000. Source: https://digitalagencynetwork.com/ai-agency-pricing/ and https://www.vendasta.com/blog/ai-agency-pricing-strategy/ (both vendor/agency content, 2026) · low-medium (vendor content).
+- Fact: Software substitutes for collections/AR are cheap. PayStorm lists USD 24–199/month and Upflow a USD 390/month platform fee. One custom-build consultancy quotes USD 400–3,100 in usage plus a USD 2,600/month managed retainer. Source: https://www.g2.com/products/collect-ai/pricing, https://www.upflow.io/pricing, https://alpeshnakrani.com/solutions/ar-collections-and-dunning-agent/ (2026, listings undated, figures conflict between sites) · low.
+- Fact: RFP and proposal software lists at USD 29–899/month (RFPilot, WinTheRFP, AutoRFP.ai, RFP360.AI). Source: https://www.capterra.com/p/10011500/AutoRFP-ai/alternatives/ and https://www.getapp.com/all-software/a/rfpilot/ (2026) · low, as the aggregators conflict.
+- Inference: Price pressure comes from the software tools. Pure "agent does the task" offers under about USD 1k/month are most exposed. Services that bundle a person-checked result with industry knowledge look safer. I found no hard data on provider counts per niche; this is unknown, and the Tech Advisor's Q4 competitor count needs a direct audit.
+- Inference, shortlist (all unvalidated, none from primary demand data):
+  1. AR follow-up and collections for small B2B service firms (agencies, MSPs, contractors). The pain is monthly and cash-linked, and results are measurable as days sales outstanding. Fits the USD 500–3k range. Check the EU/UK debt-collection rules.
+  2. RFP and proposal drafting for small IT/consulting/government-contractor firms, as a monthly bundle of responses. A budget exists and the output is checkable.
+  3. Bookkeeping prep (receipt/invoice coding, month-end packs) sold to small bookkeeping firms and fractional CFOs as white-label capacity. Intuit is moving into this space (see Q4), so the firm is the buyer, not the end SMB.
+  4. Lead research and list-building plus outreach drafting for B2B agencies. The channel is the same as the sales channel, but this niche is the most crowded.
+  5. Review-response and reputation operations for multi-location SMB groups. Competition is heavy, with low prices; a weak fit.
+
+**Q2 · Time to revenue, USD 10k/month and profit**
+- Fact: Stripe Atlas median time to first payment was 34 days (2025 cohort). Solo-founder median six-month revenue fell 23% year on year, while the top 10% grew 19%. Source: https://stripe.com/blog/stripe-atlas-startups-in-2025-year-in-review, https://stripe.com/blog/top-solo-founder-traits (2025–26, via Critic's snippet, not re-verified) · medium.
+- Fact: Unnamed surveys of micro-SaaS founders report a median of about USD 500/month. One founder account took 518 days to reach USD 10k MRR. Source: https://blog.mean.ceo/micro-saas-revenue-statistics/ and https://dev.to/navigo_techsolutions_deb/micro-saas-for-solo-founders-the-fastest-path-to-10k-mrr-in-2026-4i94 (2025–26) · low (survey not located).
+- Unknown: I found no reliable median time to USD 10k/month or to profit for productized services or for paid education. Paid education is also exposed to the audience requirement the Frame excluded.
+- Inference: Services reach profit fastest because there is no build lag and early revenue is cash. Micro-SaaS is the slowest. Expect a long tail of failures.
+
+**Q3 · Channels**
+- Fact: Cold email reply rates are vendor-reported at about 3.4% on average (Instantly 2026), down from 5.1%, with ranges of 3–6% (Apollo) and under 1% a deliverability warning (Reply.io). Bounce rates are about 5% on average; keep them under 2%. Campaigns under 50 recipients reply at 5.8% versus 2.1% for 500+ (Belkins). Source: https://instantly.ai/blog/cold-email-reply-rate-benchmarks, https://belkins.io/blog/cold-email-response-rates, https://lemlist.com/blog/cold-email-response-rate (2026) · low-medium (sellers of the tools).
+- Inference: At about 3% replies and a reply-to-call rate of 20–30% (my assumption), 10 customers needs roughly 500–1,500 well-targeted contacts. Deliverability depends on warmed domains and clean lists. I did not find costs per customer, sales-cycle lengths or conversion rates for LinkedIn, communities, partnerships or marketplaces. Treat these as unknown, and measure them in the first 60 days.
+
+**Q4 · Crowding and big-vendor absorption**
+- Fact: Intuit markets Accounting, Finance and Payments agents in QuickBooks (invoice tracking, payment prediction, automated collections), with rollouts that vary by plan and English/French only. It also reports 100+ skill agents. Source: https://quickbooks.intuit.com/global/resources/product-update/intuit-ai-agents-quickbooks/ and https://www.cpapracticeadvisor.com/2026/11/06/overview-of-intuit-ai-in-quickbooks-online-2026/ (Nov 2026; Intuit promotional) · medium.
+- Fact: Search results cite a "95% of AI agencies will be broke" claim and say clients can use the same tools themselves. It is promotional, with no data. Source: https://www.skool.com/ai-avengers-3116/95-of-ai-agencies-will-be-broke-by-2026-heres-why · low.
+- Unknown: I did not verify what HubSpot, Microsoft or Google have announced; the search returned nothing on them.
+- Inference: Generic "AI automation for SMBs" is crowded and priced low. Anything on a QuickBooks or other major-platform roadmap (AR, coding of transactions) risks being absorbed within 12 months.
+
+**Q7 · First remote contractor cost**
+- Fact: Estimated hourly rates for virtual assistants/ops support: Philippines USD 3–15 (full-time USD 480–2,400/month), Latin America USD 5–28 (typically USD 10–25), Eastern Europe USD 6–35, India USD 3–15, US USD 15–35+. Source: https://stealthagents.com/research/cost-to-hire-a-virtual-assistant-in-2026-rates-by-region-platform-and-hiring-model and https://vamasters.com/virtual-assistant-cost-statistics-average-rates-country/ (2026; sellers of VA staff) · low-medium.
+- Inference: Assuming 20 h/week (about 87 h/month) and midrange rates, a Philippines contractor costs about USD 500–900/month. Latin America costs about USD 900–1,700. Eastern Europe costs about USD 1,000–2,000. Platform fees and tax filings are extra.
+
+**Gaps for the next round:** a primary source for failure rates, prices per niche from competitor price pages, and channel-level conversion data.
+
+### Critic (`rounds/research/r1-critic.md`)
+
+**Position:** The leading hypothesis survives, but the generic version of it does not. The counter-evidence says four things. Don't sell "AI automation". Don't price below about $250/month. Count founder hours as a cost. Prove the sales channel before committing to a niche. Everything below comes from search snippets only. techcrunch.com and wsbtv.com are blocked in this session, and most sources are vendors.
+
+**Arguments, each with what would resolve it**
+
+**(a) Saturation and price compression**
+- On Upwork, AI-automation jobs (n8n/Make/Zapier) post a median of $15–30/h, and only 7.1% reach $100+ ([uphunt.io](https://uphunt.io/blog/upwork-ai-consultant-hourly-rate-2026-data), 2026, medium-low confidence).
+- A third-party tracker shows Upwork automation job growth turning negative, at −5.1% ([ascendautomationagency](https://ascendautomationagency.github.io/upwork-analysis/upwork-analysis.html), May 2025–Apr 2026, low).
+- Counterpoint: OpenAI/Upwork found that AI projects carry 52% higher fixed budgets ([TechRepublic](https://www.techrepublic.com/article/news-openai-upwork-ai-freelance-project-budgets/), 18 Nov 2026, medium).
+- *What it means for the plan:* generic build work is now a commodity. The value is in owning an outcome in one vertical.
+- *Resolve:* use a niche filter. Buyers there search for the outcome, not for "AI", and a search turns up fewer than about 5 AI-native competitors.
+
+**(b) Cancellation after the pilot**
+- AI-native median gross revenue retention is about 40%. Products under $50/month retain 23%; products over $250/month retain about 70% ([ChartMogul](https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/), Dec 2025 data, figures via secondary coverage, medium).
+- My arithmetic: 70% a year is about 2.9% lost per month, right at our 3% ceiling. 40% a year is about 7.4% per month.
+- In Madrona's research, 77% of enterprises re-evaluate their AI vendors every 6 months (TechCrunch, 3 Sep 2026, low-medium).
+- Among SMBs, distrust of AI accuracy is the top concern at 31% (Bluevine, n=942, Apr 2026, medium). ROI uncertainty is a barrier for 24%, and most productivity gains are under 25% ([Upwork](https://www.upwork.com/resources/state-of-ai-in-smbs), Q1 2026, medium).
+- *Resolve:* price at $500/month or more on a measured outcome. Run a paid 30-day pilot with a baseline taken first and an agreed pass mark, for example value of at least 3× the fee. A human reviews everything the customer sees.
+
+**(c) The move from service to software stalls**
+- Emergence calls it "mirage product-market fit": revenue that looks like software and margins that look like a staffing firm. If margin isn't rising every quarter, "you're building a staffing company" ([emcap.com](https://www.emcap.com/thoughts/mirage-product-market-fit-the-silent-killer-of-ai-native-services-companies), 2026, medium).
+- AI-native services firms are estimated at 50–60% gross margin. Emergence's 70% is a target, not a measured benchmark.
+- *What it means for the plan:* our ≥65% gross-margin rule flatters a solo founder, because the founder's review hours cost nothing on paper.
+- *Resolve:* count founder delivery hours in gross margin at a notional wage (my assumption: $75/h). Build software only after the same workflow has repeated for 5 or more customers. If hours per customer aren't falling by month 4, call it a services firm and price it as one.
+
+**(d) Finding customers as a solo founder**
+- Cold email: 2026 averages are 3.4–4.5% replies. When less than 70% of emails reach the inbox, replies drop to about 0.8% ([Smartlead](https://smartlead.ai/blog/cold-email-deliverability-guide), [Saleshandy](https://saleshandy.com/blog/cold-email-statistics/), low-medium).
+- LinkedIn replies to connection notes fell from 3.5% to 2.2% between May 2025 and Apr 2026 ([SalesRobot](https://www.salesrobot.co/blogs/linkedin-connection-acceptance-rate), low-medium).
+- In a survey of 600+ US buyers, 92% say AI shaped their shortlist ([Semrush](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/), Jul 2026, medium). In G2's data, review sites (38%) narrowly beat AI chatbots (37%) as the top shortlist source ([G2](https://company.g2.com/news/buyer-behavior-2026), 2026). A new firm with no reviews won't show up.
+- My arithmetic, assuming a 3.5% reply rate, 25% of replies booking a call and 25% of calls closing: 5 customers need about 2,300 emails that reach the inbox.
+- *Resolve:* run a 2-week channel test before choosing the niche: 300 emails, an inbox-placement check, and at least 2% positive replies. Favour niches with a warm channel, such as a trade association, an integration marketplace or a referral partner. Collect reviews from the first customer on.
+
+**Evidence / basis:** Search snippets, dated as given above. None of it is a true post-mortem dataset. Most sources sell outreach, agency or AI tools.
+
+**Concerns:** The "28% SMB AI adoption" figure some articles still use is a 2025 NEXT survey result; it is not 2026 data and shouldn't go in the plan. The 2026 surveys show adoption rising, so the risk is churn after trying AI, not reluctance to try it. This is not investment advice.
+
+### Tech Advisor (`rounds/research/r1-tech-advisor.md`)
+
+**Position:** Model tokens are a small part of what these jobs cost to deliver. Across three back-office jobs they are 3–12% of unit cost, so if model prices double, unit cost rises by at most about 12%. Paid review minutes are the main cost. That means the Operator's cap of AI costs at 15% of revenue is easy to meet. The Product Leader's limit of 3 founder hours per customer per month is the one that will bind. On the legal side, all three jobs stay outside the EU high-risk rules as long as we never make decisions about individuals. AR follow-up carries the most US legal risk. This is not legal advice.
+
+**Q5 · Cost per customer per month (my estimates)**
+
+Assumptions:
+- **Models:** list prices in USD per million tokens, input/output: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10 (cache reads $0.10), Opus 5.5 $4/$20 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing), read 2026-12-04). Token counts assume the newer tokenizer, which produces about 30% more tokens.
+- **Retries:** a multiplier of ×2, or ×1.5 for questionnaires, covers retries.
+- **Review:** costed at $50/h, my assumed rate for a contractor.
+- **Tools:** n8n Pro costs about €60/month for 10,000 workflow runs ([collab365](https://spaces.collab365.com/posts/n8n-keeps-cloud-prices-flat-and-adds-more-ai-build-Xuioxz), Jul 2026, search snippet only). Adding email and hosting, I estimate $15–20 per customer, with the stack shared across 10 customers.
+
+| Job (assumed volume) | Token arithmetic | Tokens | Tools | Review | **Total** | At 2× prices |
+|---|---|---|---|---|---|---|
+| A. AR follow-up (60 open invoices, 180 reminder drafts) | Sonnet: 180 × (2k new + 4k cached input, 400 output) = $0.0084 each = $1.51. Haiku: triage 60 replies = $0.02. Opus: 4 weekly summaries (30k in / 3k out) = $0.72. Sum ×2 | $4.50 | $15 | 50 min, $42 | **~$61** | ~$66 |
+| B. Vendor security questionnaires (4 per month × 250 questions) | Sonnet: 250 × (8k in / 300 out) = 250 × $0.019 = $4.75. Opus consistency pass (150k / 20k) = $1.00. Per questionnaire $5.75, × 4, then ×1.5 | $35 | $15 | 280 min, $233 | **~$283** | ~$318 |
+| C. Bookkeeping prep (400 transactions, 3 accounts) | Haiku: categorise 400 × $0.00025 = $0.10. Sonnet: 60 escalations × $0.013 = $0.78. Opus: 3 reconciliations (80k / 8k) = $1.44. Documents and memo about $1. Sum ×2 | $7 | $20 | 90 min, $75 | **~$102** | ~$109 |
+
+Job B breaks the 3-hour limit until an approved answer library covers about 80% of questions. After that, review falls to about 100 minutes ($83) a month.
+
+**Q6 · Rules in force, December 2026**
+- **EU AI Act:**
+  - The amending Regulation (EU) 2026/1744 has been in force since 27 Jul 2026 ([Cuatrecasas](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published), snippet). It moves the Annex III high-risk duties to 2 Dec 2027 and the Annex I duties to 2 Aug 2028.
+  - My reading: these jobs fall under Annex III only if we assess the creditworthiness of individuals.
+  - What applies now: the Art. 50 transparency duties, in force since 2 Aug 2026, and the Art. 4 AI-literacy duty, which has been softened to "take measures" ([KI-Campus](https://ki-campus.org/en/blog/eu-ai-act-ai-omnibus-recalibrates-article-4-ai-literacy-remains-mandatory), snippet).
+- **US federal:** the executive order of 11 Dec 2025 sets up a Justice Department task force to challenge state AI laws, but it strikes none of them down ([King & Spalding](https://www.kslaw.com/insights/articles/new-state-ai-laws-are-effective-on-january-1-2026-but-a-new-executive-order-signals-disruption), Dec 2025).
+- **US states:**
+  - **Colorado:** SB 26-189 replaces the 2024 Act from 1 Jan 2027. It covers decisions made with automated decision-making technology (ADMT). Enforcement is reportedly stayed while the xAI lawsuit is pending ([DWT](https://www.dwt.com/blogs/privacy--security-law-blog/2026/05/colorado-ai-act-repeal-new-transparency-law), May 2026).
+  - **California:** the privacy regulator's (CPPA) ADMT notices are due by 1 Jan 2027 for "significant decisions", which include decisions about financial services ([Paul Hastings](https://www.paulhastings.com/thought-leadership/long-awaited-ccpa-regulations-take-major-step-toward-effectiveness)).
+- **Collections law:**
+  - The federal FDCPA does not cover commercial debt.
+  - California's Rosenthal Act has covered commercial debt up to $500k owed or guaranteed by individuals since 1 Jul 2025 ([Mayer Brown](https://www.mayerbrown.com/en/insights/publications/2025/06/reminder-californias-new-commercial-debt-collection-protections-take-effect-july-1-2025), 30 Jun 2025).
+  - [Arkansas](https://labor.arkansas.gov/licensing/arkansas-state-board-of-collection-agencies/faqs-for-collection-agencies/) and [Tennessee](https://support.commerce.tn.gov/hc/en-us/articles/46330582777747-FAQs) require a licence even for business-to-business collectors.
+  - So we send reminders in the client's own name, as their own accounts-receivable follow-up, and never act as a third-party collector.
+- **Data protection:**
+  - Under GDPR we are a processor, so we need a data processing agreement under Art. 28, a list of our subprocessors and a legal basis for transfers outside the EU.
+  - Connect to clients' accounting systems with read-only access.
+  - SOC 2: the only evidence I found on what SMB buyers expect comes from vendors who sell SOC 2 tooling. Start with a security pack, and get a SOC 2 Type I report when a deal needs it.
+- **Model provider terms:**
+  - **Anthropic Commercial Terms** ([page](https://www.anthropic.com/legal/commercial-terms) shows effective 17 Jun 2025; read 2026-12-04):
+    - §A.1 allows using the service "to power products and services Customer makes available to its own customers".
+    - The customer owns the outputs.
+    - Reselling the service needs Anthropic's approval (§D.4).
+  - **Anthropic usage policy** ([AUP](https://www.anthropic.com/legal/aup), effective 12 Nov 2026):
+    - Finance and credit are high-risk areas. Recommendations about specific people need review by a qualified person and disclosure that AI was used.
+    - Internal drafting and general business operations are excluded.
+    - Agents that write directly to external people must disclose that they are AI.
+  - **OpenAI Services Agreement** (1 Jan 2026; seen as a search snippet only): end users may receive output, OpenAI assigns its rights in output to the customer, and reselling account access is banned.
+  - **Verdict:** we may sell a service whose output our agents produce. We may not resell API access.
+
+**Q8 · Which jobs agents can do reliably, and which need judgment**
+- **Ready for agents** (the output can be checked against something outside the model):
+  - categorising transactions to a fixed chart of accounts;
+  - matching bank lines and payments (the reconciliation must tie to zero);
+  - pulling data from invoices and receipts (totals check the result);
+  - drafting payment reminders from the receivables aging report;
+  - drafting questionnaire answers from an approved library, citing the source answer.
+- **Still needs heavy human judgment:**
+  - **Month-end close over several months:** in Penrose's AccountingBench, Claude 4's accuracy fell from above 95% to below 85% as errors piled up ([Gigazine](https://www.gigazine.net/news/20250724-accountingbench/), 24 Jul 2025).
+  - Accruals and revenue recognition.
+  - Billing disputes and payment plans.
+  - Signing off that security controls exist, because a wrong "yes" is a misrepresentation.
+  - Setting credit terms for individuals.
+  - Even the best model scored only 77–79% on DualEntry's 101 accounting tasks and was weakest on reconciliation and close ([IT Brief](https://itbrief.co.uk/story/gpt-5-4-tops-ai-accounting-test-but-errors-remain-high), Mar 2026, snippet).
+
+**Concerns:**
+- The accounting benchmarks are run by vendors (DualEntry sells accounting software), so the Critic should weight them accordingly.
+- These sites were blocked in this session, so for them I saw only search snippets: fpf.org, whitecase.com, openai.com, cfo.com, dualentry.com and arxiv.org.
+- I have not verified the status of the stay on Colorado enforcement.
+- A lawyer should check collection-licensing rules before we launch an AR service.
+
+**Scrum Master:** Agreement: generic AI automation is commoditised; value is an outcome owned in one niche at USD 500/month or more, with human review. Tokens are 3–12% of unit cost; review time and channel are the binding limits. Conflict: AR/bookkeeping face Intuit absorption and collection-licence risk; questionnaires need heavy review at first. Quick mode: findings recorded without a vote.
+
+**Scrum Master:** ✅ Decided: Research recorded. Sell an owned outcome in one niche at USD 500/month or more with human review; tokens are cheap, review hours and channel bind; shortlist AR follow-up, RFP drafting, bookkeeping prep, security questionnaires.
+
+**Scrum Master:** Phase 3, Strategy. Question: compare at least two genuinely different options on the Frame success criteria and recommend one specific business. Exit: a chosen niche, offer, price and channel, with the Critic’s objections answered. Strategist, Product Leader, Critic, Operator and Tech Advisor, heads-down.

@@ -18,3 +18,23 @@ Topic: Find the best founder-led business to start in 2027 and write its plan. R
 - **Dissent:** No blocks. The Critic warned that the 6-month profit rule should be a target with gates along the way rather than a filter that rules ideas out; the checkpoints were adopted for that reason.
 - **Confidence:** Medium. The criteria are proposals, not evidence.
 - **Open questions:** Everything about the founder is unverified: skills (inferred from the repository), hours, capital and location. This is an autonomous run, so none of it is human-approved.
+
+## Phase 2 · Research
+
+- **Decision:** Record the findings (quick mode: no vote) and carry the following into Strategy.
+  1. Generic "AI automation" services are commoditised. Upwork medians are USD 15–30/h. Value lies in owning a measurable outcome in one vertical, priced at USD 500/month or more.
+  2. AI products priced above USD 250/month keep about 70% of revenue a year (about 2.9% monthly churn), against about 40% for AI-native products overall. A paid pilot measured against a baseline and human review reduce post-pilot cancellation.
+  3. Model tokens are 3–12% of unit cost, and doubling model prices raises unit cost by at most about 12%. Founder or contractor review time is the main cost and the binding limit.
+  4. Candidate niches:
+     - accounts-receivable follow-up for small B2B service firms: Intuit/QuickBooks agents are absorbing it, and several states require a collection licence;
+     - RFP/proposal drafting for small IT and government contractors;
+     - white-label bookkeeping prep for bookkeeping firms: Intuit is also absorbing this, and multi-period close is unreliable for agents;
+     - vendor security questionnaires: an answer library is needed, and review time is high at first.
+  5. Cold email is degraded but workable: 3.4–4.5% replies if more than 70% of emails reach the inbox. AI search and review sites shape shortlists, so warm channels (partners, associations, integration marketplaces) are favoured.
+  6. A first contractor costs about USD 500–2,000/month at 20 h/week, depending on region.
+  7. Provider terms allow selling a service whose output agents produce, but not reselling API access. The EU high-risk duties move to Dec 2027 and don't apply unless we assess individuals.
+- **Rationale:** The Researcher, Critic and Tech Advisor converged independently. The Critic's counter-evidence narrows the leading hypothesis rather than refuting it.
+- **Consensus:** Unanimous on the findings. No vote, as quick mode allows.
+- **Dissent:** None recorded. The Critic warns that most sources are vendor content seen only as search snippets.
+- **Confidence:** Low–medium. Most data comes from vendors, several sources were seen only as snippets because sites were blocked, and there are no primary post-mortem datasets.
+- **Open questions:** competitor counts per niche; channel-level conversion and acquisition cost; legal review of collection licensing before any AR offer; whether Colorado enforcement is stayed.
