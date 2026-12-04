@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from council.demo import build_demo_events  # noqa: E402
 
-STATIC = ROOT / "council" / "web" / "static"
+STATIC = ROOT / "plugin" / "office"
 OUT = ROOT / "dist" / "office-demo"
 TITLE = "Agent Council Office"
 SCRIPTS = ["vendor/marked.min.js", "vendor/purify.min.js", "layout.js", "standalone-player.js", "office.js"]
@@ -36,7 +36,7 @@ def body_markup() -> str:
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     match = re.search(r"<body[^>]*>(.*)</body>", html, re.S)
     if not match:
-        raise SystemExit("council/web/static/index.html has no <body>")
+        raise SystemExit("plugin/office/index.html has no <body>")
     body = match.group(1).strip("\n")
     if "<script" in body:
         raise SystemExit("index.html's body has a script tag; update build_static_demo.py to handle it")

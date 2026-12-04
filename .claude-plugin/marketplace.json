@@ -1,0 +1,13 @@
+{
+  "name": "agent-council",
+  "description": "Agent Council: a team of AI specialists that researches, debates and plans your topic in an animated office.",
+  "owner": { "name": "eugenejkhoo", "url": "https://github.com/eugenejkhoo" },
+  "plugins": [
+    {
+      "name": "agent-council",
+      "source": "./plugin",
+      "description": "A Scrum Master and six AI specialists frame, research, debate and plan your topic, then replay the meeting in an animated office.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Unit tests for the office movement rules. Run: node --test "tests/js/*.test.js"
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const L = require("../../council/web/static/layout.js");
+const L = require("../../plugin/office/layout.js");
 
 const agent = (key, extra = {}) => ({ key, joined: true, ...extra });
 const NOW = 1_000_000;

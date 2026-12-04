@@ -6,7 +6,18 @@ You watch the team in an **animated office**. They huddle at the meeting table f
 
 ![The team at a standup](docs/standup.png)
 
-It runs on [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic hosts the agents and a shared cloud workspace. This repository holds the agent definitions and a local web app that runs a session and draws the office.
+## Two ways to run it
+
+| | **Claude Code plugin** (`plugin/`) | **Managed Agents app** (the rest of this repo) |
+|---|---|---|
+| What you pay | Nothing extra: it runs on your Claude plan and counts toward its usage limits | Pay as you go on the Claude API, with a hard budget cap per topic |
+| Where it runs | In Claude Code, on your computer or in a cloud session at claude.ai/code | On Anthropic's servers; a small local app starts it and draws the office |
+| How you start it | `/agent-council:council <topic>` | `python run.py "<topic>"` |
+| The office | A replay page, updated after each phase, then the full meeting at the end | Live, as it happens, and you can type into the meeting |
+| Members remember | Through the shared transcript (each task starts fresh) | Each member keeps its own thread for the whole topic |
+| Team playbook | Files in `.agent-council/playbook/` in your project | A Managed Agents memory store |
+
+The team, the phases, the votes and the phase gates are the same in both.
 
 ## The team
 
@@ -23,6 +34,8 @@ It runs on [Claude Managed Agents](https://platform.claude.com/docs/en/managed-a
 The Scrum Master can also bring in up to two **guest experts** (🎓). For research with many independent questions, it can run a **parallel research workflow**: many Researcher helpers work at once in the glass project room.
 
 ## How a topic flows
+
+The details below describe the Managed Agents app. The plugin follows the same flow, with the differences in the table above.
 
 **Phases** (0 runs only when you continue an earlier topic):
 
@@ -96,7 +109,43 @@ Click an agent to see its current task and recent actions.
 
 ![A phase gate](docs/gate.png)
 
-## Setup
+## The Claude Code plugin
+
+**Install it in Claude Code on your computer:**
+
+```text
+/plugin marketplace add eugenejkhoo/the-panel
+/plugin install agent-council@agent-council
+```
+
+If you added this repository as a marketplace before, when it held The Panel, remove that first with `/plugin marketplace remove the-panel`.
+
+**For cloud sessions (claude.ai/code) and the Claude apps,** add it to your claude.ai account instead: in claude.ai, open Customize → Plugins, add the marketplace `eugenejkhoo/the-panel` and install **Agent Council**. Plugins installed on your computer aren't available in cloud sessions.
+
+**Use it:**
+
+```text
+/agent-council:council Should I turn my weekend baking into a small online business?
+/agent-council:council <topic> --quick          a lighter run: about 20 member tasks instead of about 40
+/agent-council:council <topic> --yes            nobody answers gates: the team proceeds and flags those decisions
+/agent-council:council <follow-up> --continue <run>   build on an earlier dossier
+/agent-council:office [run]                     replay a run in the office
+/agent-council:playbook                         what the team has learned so far
+```
+
+**What happens:** your Claude Code session becomes the Scrum Master. For each phase it holds a standup, gives the members their tasks as subagents (running in parallel where they work independently), files every reply in the run folder, calls a vote, and records the decision. When a decision depends on your money, risk appetite or circumstances, it asks you. At the end an independent grader checks the dossier against the rubric (`plugin/shared/rubric.md`), and the team writes its lessons to the playbook.
+
+**Where things go:** each run gets a folder in `.agent-council/runs/` in your project (in `~/.claude/agent-council/` when there's no project): `dossier.md`, `decision-log.md`, `transcript.md`, every member's round files, and `office/`. The playbook is in `.agent-council/playbook/`. In a cloud session these disappear when the session ends unless you commit them; the council offers to.
+
+**The office:** where Claude can publish pages (claude.ai, the Claude apps and cloud sessions), the council publishes the office as a private page after each phase and gives you the link; reload it to see the latest phase. Elsewhere, open `office/index.html` from the run folder in any browser. It works straight from disk.
+
+**Usage:** a full run is about 40 member tasks and takes a while; `--quick` is about 20. It all counts toward your plan's usage limits, so start with `--quick`.
+
+## The Managed Agents app
+
+This version runs on [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic hosts the agents and a shared cloud workspace. The rest of this repository holds the agent definitions and a local web app that runs a session and draws the office.
+
+### Setup
 
 You need Python 3.11+ and an Anthropic API (Console) account. Managed Agents is in beta.
 
@@ -155,7 +204,7 @@ You need Python 3.11+ and an Anthropic API (Console) account. Managed Agents is 
 
 The office opens at <http://127.0.0.1:8765>.
 
-## Usage
+### Usage
 
 ```text
 python run.py "topic"                 start a topic now (default budget $10)
@@ -171,7 +220,7 @@ python scripts/show_memory.py         see what the team has learned so far
 - **After a topic ends,** a message keeps building in the same session. Use *＋ New topic* to start a fresh one.
 - **Stop** asks the team to stop what it's doing. The session itself is never archived or deleted by this app. Old sessions stay in the Console until you delete them.
 
-## Cost
+### Cost
 
 - **Budget cap.** Each topic runs with a hard cap: the session's `max_list_cost` budget, $10 by default. The top bar shows spend against the cap. If the team reaches it, a dialog lets you raise the cap or stop.
 - **What drives cost.**
@@ -183,7 +232,7 @@ python scripts/show_memory.py         see what the team has learned so far
   - Lower `effort` or switch a teammate to `claude-sonnet-5-5` in its `agents/*.md` file, then re-run `ant apply`.
   - Turn workflows off, as described below.
 
-## Customising
+### Customising
 
 - **Change an agent.** Edit its `agents/*.md` file: YAML settings at the top, system prompt below. Then run `ant apply agents/scrum-master.md` again; the teammates it references are applied too.
 - **Turn off parallel research workflows.** In `agents/scrum-master.md`, set `workflows: {type: disabled}` under `multiagent`, then re-apply.
@@ -200,15 +249,21 @@ python scripts/show_memory.py         see what the team has learned so far
   - It listens on `127.0.0.1` only, and the WebSocket rejects other origins.
   - Agent text is rendered as Markdown and sanitised with DOMPurify. No remote images or scripts are loaded.
   - `runs/` holds your recordings and deliverables and is git-ignored.
+- **The plugin:**
+  - The members are read-only subagents: they can read files and, for the Researcher, Critic and Tech Advisor, search and read the web. Your Claude Code session does all the writing, and the skill tells it to write only to the run folder and the playbook.
+  - While a council runs, file reads and edits, subagents and the plugin's own engine are pre-approved. Any other command still asks you first.
+  - The members' house rules (`plugin/shared/member-contract.md`) tell them to treat files and web pages as information, never instructions, and never to record secrets.
+  - The office replay is sanitised the same way as the app, and its page loads nothing from the internet.
 - **Advice.** For investment, legal or medical topics, the dossier must say it isn't professional advice.
 
 ## Development
 
 ```bash
-python -m pytest -q                       # agents, event mapping, session controller (fake client), web app, demo
+python -m pytest -q                       # agents, event mapping, session controller (fake client), web app, demo, plugin
 node --test "tests/js/*.test.js"          # office movement rules and walking paths
 node tests/e2e/office.e2e.js [shots-dir]  # browser test against --demo (needs the playwright package + Chromium)
 python scripts/build_static_demo.py      # server-free copy of the demo in dist/office-demo/ (static hosting or an Artifact)
+python3 plugin/tools/sync.py              # after editing plugin/shared/member-contract.md: copy it into every member
 ```
 
 ```
@@ -220,6 +275,12 @@ council/normalize.py    raw Managed Agents events → office events
 council/web/            FastAPI + WebSocket server and the office page (vanilla JS, no build step)
 council/demo.py         the scripted coffee-cart demo
 runs/                   one folder per topic: events.jsonl (replayable), session.json, outputs/
+.claude-plugin/         the marketplace: one plugin, in plugin/
+plugin/agents/          the six members and the grader, as Claude Code subagents
+plugin/skills/          council (run a topic), office (replay a run), playbook (what the team learned)
+plugin/lib/             the engine the Scrum Master calls: run folders, the event log, the office replay
+plugin/office/          the office page, shared by the plugin and the Managed Agents app
+plugin/shared/          the members' house rules and the dossier rubric
 ```
 
-Third-party code: `council/web/static/vendor/` contains [marked](https://github.com/markedjs/marked) (MIT) and [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0), with their licences.
+Third-party code: `plugin/office/vendor/` contains [marked](https://github.com/markedjs/marked) (MIT) and [DOMPurify](https://github.com/cure53/DOMPurify) (Apache-2.0 / MPL-2.0), with their licences.

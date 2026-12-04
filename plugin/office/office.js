@@ -428,6 +428,8 @@
     $("#new-topic").hidden = !(live && state.canStart);
   }
   function renderCost() {
+    // Runs on a Claude subscription (the Claude Code plugin) have no budget: hide the meter.
+    $("#cost").hidden = !!(state.session && state.session.budget_usd == null);
     $("#cost-spent").textContent = money(state.spent);
     $("#cost-cap").textContent = money(state.cap);
     const pct = state.cap ? Math.min(100, (state.spent / state.cap) * 100) : 0;

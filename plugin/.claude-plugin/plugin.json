@@ -1,0 +1,11 @@
+{
+  "name": "agent-council",
+  "displayName": "Agent Council",
+  "version": "0.1.0",
+  "description": "A Scrum Master and six AI specialists (Product Leader, Strategist, Researcher, Critic, Operator, Tech Advisor) take your topic through framing, research, strategy and a build-out plan, vote on every decision, and replay the meeting in an animated office.",
+  "author": { "name": "eugenejkhoo", "url": "https://github.com/eugenejkhoo" },
+  "homepage": "https://github.com/eugenejkhoo/the-panel",
+  "repository": "https://github.com/eugenejkhoo/the-panel",
+  "license": "MIT",
+  "keywords": ["agents", "team", "strategy", "research", "decision", "planning"]
+}

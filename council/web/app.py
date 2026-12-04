@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from ..bus import EventBus
 from ..config import RUNS_DIR
 
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+STATIC_DIR = Path(__file__).resolve().parents[2] / "plugin" / "office"  # shared with the Claude Code plugin
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 

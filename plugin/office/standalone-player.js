@@ -1,13 +1,24 @@
-/* Agent Council – a server-free demo. Load before office.js.
+/* Agent Council – a server-free office player. Load before office.js.
 
    The office normally talks to the local app (run.py) over a WebSocket. This file replaces
-   window.WebSocket with DemoSocket, a stand-in that plays the scripted coffee-cart story
-   (demo-events.json, built by scripts/build_static_demo.py) inside the page. It is a port of
-   council/player.py and answers the same commands, so office.js runs unchanged. */
+   window.WebSocket with DemoSocket, a stand-in that plays a story of office events inside the
+   page. It is a port of council/player.py and answers the same commands, so office.js runs
+   unchanged.
+
+   Configure it on its own script tag:
+     data-story="events.json"   where to fetch the story (default demo-events.json)
+     data-mode="replay"         "demo" (gates wait for an answer, chat gets a canned reply) or
+                                "replay" (a recorded run: gates and chat are already in the story)
+     data-catchup="1"           show everything before the latest phase instantly, then play on
+   or set window.OFFICE_STORY to the story array before this script runs (works from file://). */
 (function () {
   "use strict";
 
-  const STORY_URL = "demo-events.json";
+  const tag = document.currentScript || {};
+  const cfg = (tag && tag.dataset) || {};
+  const STORY_URL = cfg.story || "demo-events.json";
+  const MODE = cfg.mode === "replay" ? "replay" : "demo";
+  const CATCH_UP = cfg.catchup === "1";
   const TICK = 0.05;        // seconds between clock ticks
   const GATE_WAIT = 45;     // seconds a phase gate waits for an answer before auto-approving
   const DEMO_REPLY = "Noted. I'll bring that to the team in the next round. *(demo reply)*";
@@ -15,8 +26,9 @@
   let storyPromise = null;
   function loadStory() {
     if (!storyPromise) {
-      storyPromise = fetch(STORY_URL)
-        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      const inline = Array.isArray(window.OFFICE_STORY) ? Promise.resolve(window.OFFICE_STORY) : null;
+      storyPromise = (inline || fetch(STORY_URL)
+        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }))
         .then((events) => events.slice().sort((a, b) => (a.t || 0) - (b.t || 0)))
         .catch((err) => { storyPromise = null; throw err; });
     }
@@ -43,10 +55,24 @@
       if (this.socket) this.socket._deliver({ type: "event", event: e, can_start: false });
     }
 
+    /** Where live playback starts: everything before it is shown at once as history. */
+    startIndex() {
+      if (!CATCH_UP) return 0;
+      for (let i = this.events.length - 1; i > 0; i--) {
+        const e = this.events[i];
+        if (e.kind === "board" && e.mode === "standup") return i;
+      }
+      return 0;
+    }
+
+    history() {
+      return this.events.slice(0, this.startIndex()).map(({ t, ...e }) => ({ ...e, seq: ++this.seq, ts: Date.now() / 1000 }));
+    }
+
     start() {
       if (this.played) return;
       this.played = true;
-      this.loop(++this.run);
+      this.loop(++this.run, this.startIndex());
     }
 
     restart() {
@@ -55,8 +81,8 @@
       this.pendingGate = null;
       this.publish({ kind: "reset" });
       this.seq = 0;
-      this.played = false;
-      this.start();
+      this.played = true;
+      this.loop(++this.run, 0);  // a restart always plays from the very beginning
     }
 
     sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -72,15 +98,15 @@
       return run === this.run;
     }
 
-    async loop(run) {
-      let prev = 0;
-      for (const event of this.events) {
+    async loop(run, from = 0) {
+      let prev = from > 0 ? Number(this.events[from - 1].t || 0) : 0;
+      for (const event of this.events.slice(from)) {
         const t = Number(event.t ?? prev);
         if (!(await this.wait(t - prev, run))) return;
         prev = t;
         const { t: _t, ...payload } = event;
         this.publish(payload);
-        if (payload.kind === "gate_request") {
+        if (payload.kind === "gate_request" && MODE === "demo") {
           this.pendingGate = payload.id;
           this.gateAnswered = false;
           let waited = 0;
@@ -113,7 +139,9 @@
           setTimeout(() => this.restart(), 0);
           break;
         case "gate_answer":
-          if (cmd.id === this.pendingGate) {
+          if (MODE === "replay") {
+            this.publish({ kind: "notice", text: "This is a replay – the stakeholder already answered this one." });
+          } else if (cmd.id === this.pendingGate) {
             const decision = String(cmd.decision || "feedback").toUpperCase();
             const label = { APPROVE: "APPROVED", REJECT: "REJECTED" }[decision] || "FEEDBACK";
             const fb = String(cmd.feedback || "").trim();
@@ -126,7 +154,9 @@
           break;
         case "chat": {
           const text = String(cmd.text || "").trim();
-          if (text) {
+          if (text && MODE === "replay") {
+            this.publish({ kind: "notice", text: "This is a replay – messages don't reach the team. Start a new topic in Claude Code instead." });
+          } else if (text) {
             this.publish({ kind: "human_message", text, queued: false });
             setTimeout(() => this.publish({ kind: "sm_message", agent: "scrum_master", text: DEMO_REPLY }),
               1200 / this.speed);
@@ -138,7 +168,7 @@
         case "start":
           return { ok: false, error: "This is a demo – run the app on your computer to start a real topic." };
         case "interrupt": case "finish": case "raise_budget":
-          this.publish({ kind: "notice", text: `'${kind}' isn't available in the demo.` });
+          this.publish({ kind: "notice", text: `'${kind}' isn't available in ${MODE === "demo" ? "the demo" : "a replay"}.` });
           break;
         default:
           return { ok: false, error: `Unknown command '${kind}'` };
@@ -162,8 +192,8 @@
         player.socket = this;
         this.readyState = DemoSocket.OPEN;
         if (this.onopen) this.onopen({});
-        this._deliver({ type: "hello", mode: "demo", can_start: false,
-          defaults: { budget_usd: 10, autonomous: false }, history: [] });
+        this._deliver({ type: "hello", mode: MODE, can_start: false,
+          defaults: { budget_usd: 10, autonomous: false }, history: player.played ? [] : player.history() });
         player.start();
       }).catch((err) => {
         console.warn("Could not load the demo story", err);
