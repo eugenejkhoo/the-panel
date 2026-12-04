@@ -391,3 +391,230 @@ Job B breaks the 3-hour limit until an approved answer library covers about 80% 
 **Scrum Master:** ✅ Decided: Research recorded. Sell an owned outcome in one niche at USD 500/month or more with human review; tokens are cheap, review hours and channel bind; shortlist AR follow-up, RFP drafting, bookkeeping prep, security questionnaires.
 
 **Scrum Master:** Phase 3, Strategy. Question: compare at least two genuinely different options on the Frame success criteria and recommend one specific business. Exit: a chosen niche, offer, price and channel, with the Critic’s objections answered. Strategist, Product Leader, Critic, Operator and Tech Advisor, heads-down.
+
+## Strategy – Round 1 (heads-down)
+
+### Strategist (`rounds/strategy/r1-strategist.md`)
+
+**Position:** Build **AnswerLedger** (working name, trademark unchecked). It is a done-for-you desk that completes security questionnaires for small B2B SaaS firms. It scores 80/100; the runner-up scores 70. This is not professional advice. The founder's skills, hours and capital are unverified.
+
+**Arguments**
+
+**A · AnswerLedger.**
+- *Buyer:* the CTO or head of sales at a 10–150-person SaaS firm with no security team, whose enterprise deals stall in security review.
+- *Offer:* completed questionnaires in 3 business days. Each answer cites the client's approved answer library. The client signs off; we never attest.
+- *Price:* $1,500/month for up to 4 questionnaires, plus $1,000 setup.
+- *First channel:* referrals from SOC 2 auditors and fractional CISOs, plus outbound batches of under 50.
+- *Value:* we unblock deals worth far more than the fee (my assumption), and the monthly retainer captures that value.
+- *Cost:* about $283 per customer per month at first, about $133 once the library covers 80% (Tech Advisor, job B). Gross margin is 73% even with founder review costed at the Critic's $75/h.
+- *Must be true:* each customer sends at least 2 questionnaires a month, and we have 7 customers by June ($10.5k/month).
+- *Biggest risk:* compliance platforms adding AI answering. That is my unverified understanding; it hasn't been researched. A wrong "yes" is a misrepresentation. No licence is known to be needed, and the work is not EU high-risk.
+
+**B · BidDraft.**
+- *Buyer:* small US IT and consulting government contractors.
+- *Offer:* a compliance matrix and first draft in 5 days. *Price:* $2,400/month for 2 bids.
+- *First channel:* named prospects from public award data. It could win because the prospect lists are exact and free, and drafts can be checked against the RFP.
+- *Cost:* not yet modelled. *Must be true:* clients bid steadily every month.
+- *Risk:* lumpy demand. RFP tools sell at $29–899/month (Researcher). Rules on contingent fees (unverified) mean flat fees only.
+
+**C · Prep Bench.**
+- White-label month-end prep sold to small bookkeeping firms at $150 per client file, through bookkeeper communities. One sale brings in many files.
+- The cost is about $102 per file (Tech Advisor, job C). That leaves about 32% margin and fails our 65% rule.
+- *Risk:* Intuit's QuickBooks agents (Researcher, Nov 2026) and errors in multi-period close.
+
+**0 · Freelance AI development.** Profit comes in month 1. But Upwork medians are $15–30/h (Critic), and there is nothing to hire into.
+
+**AR follow-up is dropped.** Intuit is absorbing it, and it carries collection-licence exposure in Arkansas and Tennessee and under California's Rosenthal Act.
+
+| Criterion (weight) | A | B | C | 0 |
+|---|---|---|---|---|
+| Profit in 6 months (25) | 4 | 3 | 3 | 5 |
+| Path to hiring (15) | 4 | 4 | 4 | 1 |
+| Distribution (15) | 3 | 4 | 4 | 2 |
+| Founder fit (15) | 5 | 3 | 3 | 4 |
+| Durability (10) | 3 | 3 | 1 | 1 |
+| Capital efficiency (10) | 5 | 5 | 5 | 5 |
+| Investor appeal (10) | 4 | 3 | 2 | 1 |
+| **Weighted /100** | **80** | **70** | **64** | **60** |
+
+Each score is 1–5, multiplied by the weight and divided by 5.
+
+**Why A wins:** it has the best founder fit and margin, and demand comes back with every enterprise deal. The Product Leader's 3-hour cap binds at first (about 4.7 h per customer) until the library matures. So the first hire is a reviewer who runs the library, not a second founder.
+
+**What would change my mind:**
+- Run the Critic's 2-week channel test on A and B in January (300 emails each). If A misses 2% positive replies and B clears it, choose B.
+- Also choose B if platforms already sell done-for-you answering under $500/month.
+- Also choose B if prospects average fewer than 2 questionnaires a month.
+
+**Evidence / basis:** rounds/research/r1-researcher.md, r1-critic.md and r1-tech-advisor.md, with the URLs given there. The scores are my judgment.
+
+**Concerns:** Questions for the Researcher:
+- What do compliance platforms offer for questionnaires, and at what price?
+- How many questionnaires does a typical SaaS firm get each month?
+- What does errors-and-omissions (E&O) insurance cost?
+- What does the federal rule on contingent fees actually say?
+
+### Product Leader (`rounds/strategy/r1-product-leader.md`)
+
+**Vision reminder:** We are picking the one business where customers get a result they couldn't buy before, and where software, not the founder's evenings, ends up doing the work. Strategy is where we stop admiring four niches and bet on one.
+
+**Position:** Vendor security questionnaires. It is the only shortlisted niche where the findings show the work moving from people to software, and its value shows within days. RFP drafting should be its 2028 extension, not a parallel bet.
+
+**Arguments**
+- **10x, and checkable.** A questionnaire holds up a small software firm's enterprise deal until someone senior answers it. That is my inference, and the pilot will measure it. We return it in 48 hours with every answer cited to an approved source. The Tech Advisor rates that kind of work ready for agents (Q8).
+- **Software takes over.** The Tech Advisor's cost table is the deciding finding. Review falls from about 280 to about 100 minutes a month once the answer library covers about 80% of questions. No other niche shows that curve. The library also grows with each customer, which helps retention.
+- **Why the others lose.** AR follow-up and bookkeeping prep are on Intuit's roadmap (Researcher, Q4). AR also carries collection-licence risk (Tech Advisor, Q6). RFP wins take months to land (my inference), so a 30-day pilot can't prove them.
+- **Bold version.** These figures are targets.
+  - *Dec 2027:* 25 customers at USD 1,200/month (USD 30k MRR). The founder plus one contractor reviewer, working from a written playbook.
+  - *Dec 2028:* a "sales-response desk". Customers upload any questionnaire, due-diligence request or RFP security section and get a cited draft in minutes. People review only the exceptions. A team of 4–6.
+- **Cut:**
+  - AR follow-up, bookkeeping prep and lead generation;
+  - SOC 2 readiness consulting;
+  - signing or attesting anything for a customer;
+  - government buyers;
+  - any customer portal before 5 customers repeat the same workflow (Critic, c).
+- **De-risk by June:**
+  - Run the Critic's 2-week channel test. Add fractional-CISO firms as referral partners (untested idea).
+  - Sell a paid 30-day pilot measured against the customer's current hours and days per questionnaire.
+  - Price at USD 1,200/month or more. At the Critic's USD 75/h founder rate, early review costs about USD 400 a month, so gross margin stays at about 67%.
+  - Seed each library from the customer's existing policies and past answers.
+  - Nine customers clear June's USD 10k bar.
+- **Misfit if any of these hold:**
+  - questionnaires arrive quarterly, not monthly, so the pain doesn't recur;
+  - review still takes more than 3 h per customer at month 4;
+  - compliance platforms already bundle this cheaply, so we're only a feature;
+  - buyers expect us to carry liability for the answers.
+
+**Evidence / basis:** Findings in the transcript as of 2026-12-04: Tech Advisor Q5, Q6 and Q8; Researcher Q4; Critic (b)–(d). The prices, customer counts and 48-hour promise are my proposals, not evidence.
+
+**Concerns:** The findings have no competitor count or pricing for this niche, and the Tech Advisor's figure of four questionnaires a month is an assumption. Check both before we commit. This is not professional advice.
+
+### Critic (`rounds/strategy/r1-critic.md`)
+
+**Position:** Security questionnaires has the most survivable flaws of the four, and bookkeeping prep and AR follow-up look close to fatal. My ranking, from least to most fatally flawed: questionnaires, RFP drafting, AR follow-up, bookkeeping prep. Everything below comes from search snippets only. vanta.com and cpapracticeadvisor.com are blocked in this session, and most sources are vendors. This is not legal advice.
+
+**Case against each (least to most flawed)**
+1. **Security questionnaires.** Buyers who receive many questionnaires often already pay for Vanta or Drata, and both bundle AI answering. A summary of Vanta's pricing page gives 25 questionnaires a year on Plus and 144 on Professional; Drata allows up to 100 ([Vendr](https://www.vendr.com/marketplace/vanta), 2026). Done-for-you services already exist: [Voss](https://voss-intelligence.pages.dev/services/vendor-questionnaire) charges $990 per 300 questions, and [SecurityPal](https://www.vendr.com/marketplace/securitypal) starts at about $10k a year. A wrong "yes" can void indemnities and cyber insurance cover ([Wolfia](https://cdn.wolfia.com/blog/inaccurate-vendor-security-questionnaire-answers), 2026). It still survives because the pain blocks deals and existing price points sit above $500 a month.
+2. **RFP drafting.** Tools cost $49–89 a month ([WinBidIQ, DeepRFP](https://sourceforge.net/software/ai-rfp/for-startup/), 2026). Demand is lumpy, and win rate is too noisy and too slow to prove in a 30-day pilot. Federal work brings False Claims Act exposure for reckless misstatements ([Bloomberg Law](https://news.bloomberglaw.com/states-of-play/federal-contracts-with-false-ai-claims-are-an-enforcement-target)), and AI-disclosure clauses are starting to appear ([Commerce sample clause](https://www.commerce.gov/sites/default/files/2026-05/FAIR%20Final.pdf), May 2026). My inference: handling controlled unclassified information would pull us into CMMC certification.
+3. **AR follow-up.** QuickBooks' Payments Agent already drafts and schedules reminders ([Intuit help](https://quickbooks.intuit.com/learn-support/en-us/help-article/intuit-assist/get-started-payments-agent/L5y4ix9cA_US_en_US)), and Xero's JAX assistant is adding payment follow-ups. That leaves disputes and payment plans, which are relationship work that doesn't scale. The Tech Advisor also found that Arkansas and Tennessee require a collection licence.
+4. **Bookkeeping prep.** Intuit Accountant Suite gives firms agents that categorise and reconcile transactions "at no additional cost" ([QuickBooks AU](https://quickbooks.intuit.com/au/blog/accountants-and-bookkeepers/intuit-intelligence-ias/), fall 2026). Offshore white-label shops charge $10–25 an hour ([Madras Accountancy](https://madrasaccountancy.com/blog-posts/outsourced-bookkeeping-cost-for-cpa-firms-2026-pricing-guide), a vendor). The buyer resells our work, so our margin gets squeezed. The benchmarks the Tech Advisor cited show close as the weakest task for agents.
+
+**Pre-mortem: it's December 2027 and the questionnaire business failed. Why?**
+| Failure story | What would resolve it |
+|---|---|
+| Customers without Vanta or Drata got only 1–2 questionnaires a month and paused once their deals closed | Screen 20 prospects before committing: at least 10 must receive 3 or more a month and have no bundled tool. Charge per questionnaire with a monthly minimum, or take annual prepayment |
+| Review time stayed near the Tech Advisor's estimate of 280 minutes per customer, so the founder topped out at about 10 customers and missed the Product Leader's 3-hour limit | Get the answer library to cover at least 80% of questions by each customer's second month. If it doesn't, reprice per questionnaire |
+| A "yes" we drafted turned out false after a breach, and the client claimed against us | The client's own expert signs off every answer and we never attest. Cap our liability at fees paid. Get an E&O insurance quote before the first contract |
+| We held many clients' security documents, and our own weak security lost deals or got us breached | A security pack, encrypted per-client vaults, and readiness for a SOC 2 Type I report by month 9 |
+| Buyers didn't trust an unknown solo vendor, and cold email didn't convert | Use warm channels: fractional CISOs, SOC 2 auditors and GRC-platform partner programmes. Target 3 paid pilots by day 45 |
+
+**Concerns:** Volume figures range from 20 to 200 questionnaires a year and come only from vendors. The price bands are listings, not data on what customers actually paid.
+
+**What would make me BLOCK:** a plan in which we attest to facts about a client's security controls; a launch without client sign-off, a liability cap and insurance; a price under $500 a month with no evidence of volume; or choosing AR or bookkeeping without a test showing customers prefer us to Intuit's free agents.
+
+### Operator (`rounds/strategy/r1-operator.md`)
+
+**Position:** Vendor security questionnaires (D) are the easiest of the four to run. D reaches USD 10k/month with 7 customers. Its gross margin is 68–83% even with founder time costed at the Critic's USD 75/h. After onboarding it meets the Product Leader's limit of 3 founder hours per customer per month. RFP drafting (B) and bookkeeping prep (C) are staffing businesses. This is not professional advice.
+
+**Arguments**
+
+All the assumptions below are my estimates:
+- Fixed costs are USD 700/month and the founder draw is USD 4k/month.
+- Non-labour cost per customer is the Tech Advisor's tokens plus tools.
+- Customers added each month from February, before churn: A gets 2, then 3 a month; B gets 1 a month; C gets one firm with 8 client entities a month; D gets 1, then 2 a month.
+- The hire trigger counts as met when profit after the draw covers the hire's cost for 3 months running.
+
+| | A. AR follow-up | B. RFP drafting | C. Bookkeeping prep | D. Security questionnaires |
+|---|---|---|---|---|
+| Price | $750/mo | $2,500/mo (2 proposals) | $200 per entity | $1,500/mo (up to 4) |
+| Customers for $10k | 14 | 4 | 50 entities (~7 firms) | 7 |
+| Founder h per customer per month | 0.8 review + 1 = 1.8 | 2×7 + 1 = 15 | 1.5 per entity, about 13 per firm | 5.7, falling to 2.7 once the answer library covers 80% |
+| Delivery hours at $10k; fits 45 h/week? | 25 h/mo ✓ | 60 h/mo with deadline peaks; breaks 3 h limit ✗ | 82 h/mo, mostly in close week ✗ | 19–40 h/mo ✓ |
+| Gross margin, founder at $75/h | (750−20−135)/750 = 79% | (2,500−55−1,125)/2,500 = 53% | (200−27−122)/200 = 26% | (1,500−50−428)/1,500 = 68%, rising to 83% |
+| First month in profit after the $4k draw | April | March | May | April |
+| First month at $10k | June (no slack) | May | August ✗ | May |
+| Hire trigger met (hire cost/month) | August ($1.5k) | July ($2.6k proposal writer) | September ($1k) | July ($1.8k) |
+
+Before founder pay, all four pass the Frame's profit test from March. That means a positive month and the last 3 months positive in total. So that test does not separate them. Margin, hours and the month they reach $10k do.
+
+The Tech Advisor is right that founder hours are the binding limit:
+- **B and C:** the hours break the limit for good.
+- **D:** only in each customer's first ~2 months.
+- **A:** best margin, but it needs twice D's customers. On the Critic's funnel (about 460 emails reaching inboxes per customer), 3 new customers a month means about 1,380 emails a month. A also competes with USD 24–390 software and QuickBooks agents, and needs a licensing review before launch.
+- **B:** 15 h per customer is the Critic's "staffing company": the hire just becomes a second founder.
+
+**Fastest first-two-weeks test (D)**
+1. Send the Critic's 300-email channel test to B2B software firms of 10–100 staff that show a SOC 2 badge. Offer one questionnaire done in 72 hours for USD 400, with the client approving every answer. Ask how many questionnaires they received last quarter.
+2. At the same time, time a 250-question run of the public CSA CAIQ against a set of sample policies.
+
+Pass: at least 2% positive replies, at least 1 paid questionnaire, a typical volume of at least 2 questionnaires a month, and review time of 280 minutes or less. If it fails, switch to A.
+
+**Evidence / basis:** the Tech Advisor's unit-cost table; Research's contractor rates (USD 500–2,000/month at 20 h/week) and AR software prices; the Critic's cold-email funnel. Prices, B's hours and the customer ramps are my estimates, because Research found no service prices for B or D.
+
+**Concerns**
+- If small software firms get only 1–2 questionnaires a month, D's price falls towards USD 750 and it needs 14 customers.
+- Nobody has checked which compliance platforms already include AI questionnaire answering.
+- Delivery work alone won't fill the founder's week before about 30 customers. The first hire should be a reviewer who frees the founder to sell.
+- Warming up new email domains may push the 300 emails past day 14.
+
+### Tech Advisor (`rounds/strategy/r1-tech-advisor.md`)
+
+**Position:** I would build the vendor security questionnaire service and design its answer engine so it can take on RFP security and compliance sections later. It needs no system integration: documents go in, a completed spreadsheet or portal comes out. Every answer can be checked against a cited document, and it is the only one of the four niches whose asset grows across clients. AR follow-up and bookkeeping prep are the quickest to set up, but their data and learning sit inside QuickBooks and Xero, which are already shipping the same agents. This is not legal advice.
+
+**Arguments: ranked on feasibility plus defensibility**
+
+| # | Niche | Set up in under 2 weeks? Tools | Asset that builds up | Access hurdles | Absorption risk in 2027 |
+|---|---|---|---|---|---|
+| 1 | Security questionnaires | About 1 week: a Drive folder per client under NDA, Sonnet 5.5 retrieval with citations, an Airtable answer library (answer, evidence, approver, expiry date), a spreadsheet filler, 1Password for portal guest logins | Client-approved answers with their sources; a cross-client map of buyer questionnaires that keep recurring, and which answers trigger follow-up questions | The client must share its SOC 2 report and pen test under NDA; buyer portals need guest invites; we will have to answer the client's security questionnaire ourselves (DPA, subprocessors, MFA) | High for software, medium for a done-for-you service |
+| 2 | RFP drafting | About 1 week: Drive, Claude, Word templates, the free SAM.gov API | A library of past-performance write-ups and résumés; cross-client win/loss and debrief data | Controlled government information (CUI) in attachments still falls under the DFARS 7012 rule, even though CMMC Phase 2 was suspended on 13 Jul 2026; bid deadlines pile up on a single reviewer | Medium |
+| 3 | Bookkeeping prep | About 1 week: an accountant-user seat in QBO or Xero, plus Dext or Hubdoc | Categorisation rules, but these live in the ledger | Access is easy; errors compound in a close that runs over several months | High |
+| 4 | AR follow-up | A few days, but sending from the client's domain needs mailbox delegation, which triggers an IT review | Each debtor's payment history, which is already in the ledger | Collection licences; email deliverability | Very high |
+
+- **The model vendors** can draft answers from a PDF. They don't hold the client's sign-off, the source behind each answer, the portal work or the accountability for a wrong "yes". That is the opening.
+- **The Researcher's Intuit point** rules out niches 3 and 4 as a route to software. Double already sells AI bookkeeping to firms, and Xero's JAX assistant now runs payment follow-ups.
+- **The Critic's "mirage PMF" test** (revenue that looks like software but margins of a staffing firm) is easiest to pass here. In my Research estimate, review time per client falls from about 280 to about 100 minutes a month once the library covers 80% of questions. Make the library's hit rate the leverage measure. Use a tool such as AutoRFP.ai or Conveyor's free tier, and build our own software only after 5 clients.
+
+**Evidence / basis** (all from search snippets, read 2026-12-04; vanta.com and conveyor.com are blocked in this session, so I could not open them):
+- **Vanta:** AI questionnaire automation is capped at 25 a year on Plus and 144 on Professional (vanta.com/pricing). An AWS Marketplace listing prices the module at USD 10,000 for 144 a year (aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44).
+- **Drata:** AI Questionnaire Assistance covers up to 100 questionnaires (drata.com/pricing).
+- **Conveyor:** free tier; Business plan from USD 9,600 a year (conveyor.com/pricing, as of Jul 2026).
+- **SecurityPal:** reportedly starts around USD 10k a year (auditxyz, unverified). Its concierge teams are sized for about 250 questionnaires (cybersectools.com).
+- **RFP tools:** AutoRFP.ai from USD 199/month (Capterra).
+- **Bookkeeping and AR tools:** Double charges USD 10/25/50 per client per month (g2.com/products/double-double/pricing). Xero announced JAX payment follow-ups in Jul 2026 (itbrief.com.au). Chaser starts at USD 259/month (softwareadvice.com).
+- **CMMC suspension:** dodcio.defense.gov/cmmc/About.
+- **API fees:** Xero moved to tiered developer fees on 2 Mar 2026 (developer.xero.com/pricing). Intuit's per-call API fees took full effect on 1 Nov 2025 per a third-party report (apideck.com); Intuit's own FAQ confirms the tier credits and overage charges (developer.intuit.com). Both raise the cost of any software built on the QuickBooks or Xero ledger.
+
+**Concerns**
+- Many target buyers already pay Vanta or Drata, which include 25–144 questionnaires a year. The pitch has to be "answered for you, not just drafted", and we should read from their trust centres rather than compete with them.
+- A wrong attestation is a misrepresentation. The client must approve every answer, and we need errors-and-omissions insurance.
+- Answer libraries are easy to export, so lock-in for any single client is weak. The real moat is the cross-client map of buyer questionnaires plus how fast we can review.
+
+**Scrum Master:** Unanimous in round 1: vendor security questionnaires (Strategist 80/100; Operator: 7 customers for USD 10k, 68–83% margin; Tech Advisor: most defensible; Critic: least flawed). Disagreements: the fallback if the January test fails, RFP drafting (Strategist) vs AR follow-up (Operator); price USD 1,200 (Product Leader) vs 1,500 (Strategist, Operator). Next: vote, with a Critic pre-mortem.
+
+## Strategy – Round 2 (vote)
+
+### Product Leader (`rounds/strategy/r2-product-leader.md`)
+
+I've changed my mind on price because the Operator's model shows USD 1,500 reaches USD 10k a month with 7 customers at 68–83% margin, while my USD 1,200 needed 9 customers. This is the bet I argued for. The answer-library hit rate as the leverage metric and "own software only after 5 customers" (Tech Advisor, Critic) mean the first hire runs a system instead of becoming a second founder, and the Critic's conditions (client sign-off, liability cap, E&O quote) keep the bold version honest. Two gaps remain: the plan stops at July 2027 without the year-end target that the Operator and I set in Frame (about USD 30k a month, roughly 20 customers, protected by the Tech Advisor's cross-client map of buyer questionnaires that keep recurring), and if only the volume test misses, we should switch to the Critic's per-questionnaire price with a monthly minimum rather than drop the niche.
+
+**Vision fit:** Strong
+
+**Vote:** AGREE WITH RESERVATIONS: add the December 2027 target (about USD 30k a month, roughly 20 customers), and if only the volume test misses, switch to per-questionnaire pricing instead of the fallback.
+
+### Critic (`rounds/strategy/r2-critic.md`)
+
+**Pre-mortem: it's December 2027 and AnswerLedger failed. Why?** (none of these stories are in my round-1 table)
+- **Trust centres took away the volume.** Clients we helped publish a trust centre stopped getting many questionnaires. Drata claims an average drop of 74% ([drata.com](https://drata.com/learn/assurance/reduce-security-questionnaires), vendor claim, undated, search snippet only). *Fix:* include trust-centre upkeep in the retainer. Track questionnaires per customer each month, and switch to per-questionnaire pricing if the median falls below 2.
+- **Clients took the library and left.** By month 4 the client had a clean, cited answer library. They loaded it into Vanta and cancelled. Vanta says it now sends questions to the right experts and brings the client in for final approval ([vanta.com](https://www.vanta.com/products/questionnaire-automation), vendor page, 2026). *Fix:* a 6-month first term or annual prepayment. Keep evidence refreshes, expiry tracking and portal submission as the work clients keep paying for.
+- **Quarter-end pile-up.** Enterprise deals cluster at quarter-end (my inference), so seven clients' questionnaires arrived in the same fortnight and we missed the 3-day promise in March and June. *Fix:* a weekly intake cap with a rush fee. Have the contractor reviewer trained by April and on call, paid per questionnaire.
+- **Portal logins.** A client's password leaked from our vault, or a buyer's portal banned submission by a third party. *Fix:* use only named guest accounts the client delegates to us, with MFA, and never hold a client's own password. Where a portal requires it, the client clicks submit.
+
+**Vote reasoning:** None of my BLOCK conditions is triggered: we never attest, the client signs off every answer, liability is capped, the price is USD 1,500/month with a volume gate, and the fallback is RFP sections, not AR or bookkeeping. One gap remains: an E&O quote is not E&O cover, so the policy must be in force before the first USD 1,500 retainer (the USD 400 pilot can run on client sign-off and the liability cap; this is not legal or insurance advice). Read the January test as a direction, not proof, because 2% of 300 emails is only six replies.
+
+**Vote:** AGREE WITH RESERVATIONS: have E&O cover in force (not just quoted) before the first retainer is signed, and add a 6-month first term or annual prepayment.
+
+**Stakeholder decision (gate-1):** APPROVED (nobody answered: the team proceeds with its recommendation, flagged as not human-approved)
+
+**Scrum Master:** ✅ Decided: AnswerLedger, a done-for-you security questionnaire desk for small SaaS firms. USD 1,500/month, client signs off, never attest, E&O in force first; January 2-week test is the go/no-go; target USD 30k/month by Dec 2027. Not human-approved (autonomous run).
+
+**Scrum Master:** Phase 4, Build-out. Question: a sequenced 2027 plan for AnswerLedger: steps, timeframe, budget, 3–5 milestones, risks with mitigations, kill or pivot criteria. Exit: a plan the founder can start on 4 January. Operator, Tech Advisor and Critic, heads-down.

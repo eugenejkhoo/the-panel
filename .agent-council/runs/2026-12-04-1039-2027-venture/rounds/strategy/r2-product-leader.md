@@ -1,0 +1,5 @@
+I've changed my mind on price because the Operator's model shows USD 1,500 reaches USD 10k a month with 7 customers at 68–83% margin, while my USD 1,200 needed 9 customers. This is the bet I argued for. The answer-library hit rate as the leverage metric and "own software only after 5 customers" (Tech Advisor, Critic) mean the first hire runs a system instead of becoming a second founder, and the Critic's conditions (client sign-off, liability cap, E&O quote) keep the bold version honest. Two gaps remain: the plan stops at July 2027 without the year-end target that the Operator and I set in Frame (about USD 30k a month, roughly 20 customers, protected by the Tech Advisor's cross-client map of buyer questionnaires that keep recurring), and if only the volume test misses, we should switch to the Critic's per-questionnaire price with a monthly minimum rather than drop the niche.
+
+**Vision fit:** Strong
+
+**Vote:** AGREE WITH RESERVATIONS: add the December 2027 target (about USD 30k a month, roughly 20 customers), and if only the volume test misses, switch to per-questionnaire pricing instead of the fallback.

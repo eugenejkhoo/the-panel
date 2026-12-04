@@ -12,16 +12,14 @@
   "continuing": false,
   "previous": null,
   "current": {
-    "phase": "strategy",
+    "phase": "build_out",
     "round": 1,
     "mode": "heads_down",
-    "headline": "Strategy: options compared, one recommended",
+    "headline": "Build-out: steps, budget, milestones, kill criteria",
     "members": [
-      "strategist",
-      "product_leader",
-      "critic",
       "operator",
-      "tech_advisor"
+      "tech_advisor",
+      "critic"
     ]
   },
   "collected": {
@@ -40,19 +38,33 @@
       "researcher",
       "critic",
       "tech_advisor"
+    ],
+    "strategy/1": [
+      "strategist",
+      "product_leader",
+      "critic",
+      "operator",
+      "tech_advisor"
+    ],
+    "strategy/2": [
+      "product_leader",
+      "critic"
     ]
   },
   "transcribed": [
     "frame/1",
     "frame/2",
-    "research/1"
+    "research/1",
+    "strategy/1",
+    "strategy/2"
   ],
-  "gates": 0,
+  "gates": 1,
   "grades": 0,
   "done": false,
-  "ids": 32,
+  "ids": 47,
   "office": {
-    "built_events": 77
+    "built_events": 124
   },
-  "artifact_url": "https://claude.ai/artifact/Jpa4L1kLNKssg2YSc4L77S"
+  "artifact_url": "https://claude.ai/artifact/Jpa4L1kLNKssg2YSc4L77S",
+  "pending_gate": null
 }

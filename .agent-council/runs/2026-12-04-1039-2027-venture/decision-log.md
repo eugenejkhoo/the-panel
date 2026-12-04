@@ -38,3 +38,41 @@ Topic: Find the best founder-led business to start in 2027 and write its plan. R
 - **Dissent:** None recorded. The Critic warns that most sources are vendor content seen only as search snippets.
 - **Confidence:** Low–medium. Most data comes from vendors, several sources were seen only as snippets because sites were blocked, and there are no primary post-mortem datasets.
 - **Open questions:** competitor counts per niche; channel-level conversion and acquisition cost; legal review of collection licensing before any AR offer; whether Colorado enforcement is stayed.
+
+## Phase 3 · Strategy
+
+- **Decision:** Build **AnswerLedger** (working name, trademark unchecked).
+  - **What it is:** a done-for-you desk that completes vendor security questionnaires for B2B SaaS firms of 10–150 people with no security team, whose enterprise deals stall in security review.
+  - **The service:**
+    - Questionnaires are completed within 3 business days. Every answer cites the client's approved answer library.
+    - The client signs off every answer, and we never attest.
+    - Our liability is capped at fees paid. **E&O insurance must be in force before the first retainer.**
+  - **Price and terms:** USD 1,500/month for up to 4 questionnaires, plus USD 1,000 setup. The first term is 6 months, or the client prepays annually. A paid pilot of one questionnaire in 72 hours costs USD 400. A weekly intake cap and a rush fee handle quarter-end peaks. Trust-centre upkeep is included.
+  - **Positioning:** we work alongside Vanta, Drata and Conveyor ("answered and submitted for you, not just drafted"). Portals are accessed only through MFA guest accounts the client delegates to us; we never hold the client's own passwords.
+  - **Channels:** referrals from SOC 2 auditors, fractional CISOs and GRC-platform partner programmes, plus outbound batches of under 50.
+  - **How we build it:** an off-the-shelf stack first. Our own software only after 5 customers repeat the same workflow.
+  - **Leverage metric:** the answer-library hit rate, at least 80% by each customer's second month, with review at 3 h or less per customer per month.
+  - **Targets:**
+    - 7 customers and about USD 10.5k/month by May–June 2027;
+    - a contractor reviewer (about USD 1.8k/month) around July 2027;
+    - **about USD 30k/month and about 20 customers by December 2027**;
+    - in 2028, extend to RFP security sections and due-diligence requests.
+  - **January 2-week test:** 300 emails, the USD 400 pilot offer, a question about volume, and a timed CAIQ run. To pass: at least 2% positive replies, at least 1 paid questionnaire, a typical volume of at least 2 questionnaires a month, and review of 280 minutes or less. If only the volume test misses, switch to per-questionnaire pricing with a monthly minimum. If the test fails on other counts, fall back to RFP security and compliance sections for small IT contractors, on flat fees.
+- **Rationale:**
+  - Round 1 was unanimous: Strategist 80/100 against 70 for RFP drafting; Operator 7 customers for USD 10k at 68–83% margin; Tech Advisor most feasible and most defensible; Critic least fatally flawed.
+  - The other options were rejected:
+    - RFP drafting takes about 15 founder hours per customer, so it is staffing-like.
+    - Bookkeeping prep has about 26% margin, and Intuit is absorbing it.
+    - AR follow-up is being absorbed by Intuit and Xero, carries collection-licence exposure, and needs twice the customers.
+    - The freelance baseline offers no path to hiring.
+- **Consensus:** Majority with reservations. The Product Leader and the Critic voted AGREE WITH RESERVATIONS, and their reservations are now in the decision. **Gate: not human-approved.** The choice depends on the founder's unverified skills, money and risk appetite. The run was autonomous, so it proceeded on the team's recommendation.
+- **Dissent:**
+  - Fallback: the Operator preferred AR follow-up; the Critic's and Tech Advisor's ranking prevailed.
+  - Price: the Product Leader originally proposed USD 1,200 and later accepted USD 1,500.
+  - The Critic warns that 300 emails give only about 6 replies at 2%, so the test shows a direction, not proof.
+- **Confidence:** Medium. Questionnaire volume per firm, competitor pricing for done-for-you services, and E&O cost are not yet verified.
+- **Open questions:**
+  - Does the founder have the security literacy to review answers?
+  - What does E&O insurance cost?
+  - Do trust centres reduce questionnaire volume, as Drata claims (74%)?
+  - Is the trademark available?
